@@ -11,7 +11,8 @@ const STORE = {
   stove: 'https://apps.apple.com/app/little-stove-cozy-dungeon/id6831248272',
   sparkle: 'https://apps.apple.com/app/sparkle-fleet/id6831298282',
   ebru: 'https://apps.apple.com/app/ebru-atelier-color-puzzle/id6832235956',
-  lamp: 'https://apps.apple.com/app/lamplighter-night-street/id6834639531'
+  lamp: 'https://apps.apple.com/app/lamplighter-night-street/id6834639531',
+  beat: 'https://apps.apple.com/app/randombeat/id6838036705'
 };
 const EMAIL = 'alpertosun@lumoza.art';
 
@@ -23,7 +24,7 @@ const copy = {
   en: {
     lang: 'en', path: '/', other: { href: '/tr/', label: 'Türkçe', lang: 'tr', aria: 'Siteyi Türkçe görüntüle' },
     title: 'Lumoza Studio — Little games from Ankara',
-    description: 'Lumoza Studio is a tiny game studio in Ankara, Türkiye. Seven of our games are on the App Store: Little Stove, Lamplighter, Sparkle Fleet, Ebru Atelier, Hearthwalker, TradeUp and Mihenk.',
+    description: 'Lumoza Studio is a tiny game studio in Ankara, Türkiye. Eight of our games and apps are on the App Store, from Randombeat and Little Stove to Hearthwalker, TradeUp and Mihenk.',
     ogDescription: 'Little phone games from a tiny studio in Ankara, Türkiye.',
     ogAlt: 'Lumoza Studio — little games from Ankara.',
     locale: 'en_US', otherLocale: 'tr_TR',
@@ -38,7 +39,7 @@ const copy = {
     lead: 'A tiny studio in Ankara. We make phone games you can sink into: a goldsmith’s counter, a secondhand market, a hearth that walks.',
     headline: [['Lumoza', ''], ['icon', 'mihenkaynak-icon'], ['makes', ''], ['little', 'rose'], ['icon', 'tradeup-icon'], ['worlds.', 'teal']],
     marquee: 'Our games',
-    news: { tag: 'New', text: 'Little Stove and Lamplighter are out' },
+    news: { tag: 'New', text: 'Randombeat is out' },
     seeGames: 'See the games', newTab: ' (opens in a new tab)',
     heroArt: 'The MİHENKAYNAK loading screen with the gold logo on a purple jeweller’s counter.',
     gamesTitle: 'Our games',
@@ -60,12 +61,20 @@ const copy = {
         alts: ['The live market with listings, prices and a filter bar', 'The portfolio with items prepared for sale', 'The path to a first home with savings and house options', 'An item story with a haggle slider and a seller offer', 'Choosing a character and a career style']
       },
       son: {
-        id: 'son', name: 'Hearthwalker', sub: 'Son Ocak', subLang: 'tr', tagline: 'You don’t carry the fire. You are the fire.',
+        id: 'son', name: 'Hearthwalker', sub: 'Horde Survivor', tagline: 'You don’t carry the fire. You are the fire.',
         status: 'On the App Store since 5 November 2026.',
         text: 'You are a living hearth, born in an Anatolian tile workshop. Walk to gather embers, stop to guard, then send a wave of fire through the ash. Twelve maps, 57 powers, ten hearths.',
         tags: ['Action', 'Survival', 'iOS'], facts: 'iOS · Action, strategy · English, Turkish and four more · First six maps free, no ads',
         store: 'View on the App Store', href: STORE.son, shots: shots('hearth', 6), video: { src: '/assets/screens/hearth-play.mp4', poster: '/assets/screens/hearth-play.webp', alt: 'A short clip of Hearthwalker being played' },
         alts: ['The hearth sending a wave of fire into a horde of ash creatures', 'A tile guardian blocking the road on one of the twelve maps', 'Choosing a power such as Ember Stove or Forked Ember', 'The map picker with twelve maps from Ash Forest to the Mother Hearth', 'The Son Ocak home screen with the hearth, its rank and the Endless Road', 'A late run with cracks of fire across the ground']
+      },
+      beat: {
+        id: 'beat', name: 'Randombeat', tear: 'RANDOMBEAT', cut: 6, tagline: 'Type your laugh. Hear your beat.',
+        status: 'On the App Store since 28 November 2026.',
+        text: 'Turns the random keyboard laugh you type into a short beat. Twelve styles from trap to Turkish 9/8 and halay, darbuka for Turkish letters, and your friend can answer with their own laugh.',
+        tags: ['Music', 'Social', 'iOS'], facts: 'iPhone · Music · Turkish interface · Free, no ads, no account',
+        store: 'View on the App Store', href: STORE.beat, shots: shots('beat', 4),
+        alts: ['Typing a laugh and watching the keys light up as a dance floor', 'A friend answering with their own laugh', 'A laugh played as halay, one of twelve styles', 'The collection of beat cards with rare sounds']
       },
       stove: {
         id: 'stove', name: 'Little Stove', sub: 'Cozy Dungeon', tagline: 'Keep the little stove burning.',
@@ -103,7 +112,7 @@ const copy = {
       },
       cat: {
         id: 'cat', name: 'Cat Harbor', tear: 'CAT HARBOR', cut: 4, sub: 'Idle Tycoon', tagline: 'Hire the harbour cats. Bring Istanbul to life.',
-        status: 'In App Store review, out very soon.',
+        status: 'Coming soon to the App Store.',
         text: 'You are the hardest-working cat in Istanbul. Grab anchovies from the fishing boats, stock your stall, hire helper cats and bring five districts to life, from Karaköy to the Grand Bazaar.',
         tags: ['Idle', 'Cozy', 'iOS'], facts: 'iPhone · Idle tycoon · Eight languages including Turkish · Free, with ads and optional purchases',
         launch: 'Tell me at launch', launchSubject: 'Cat Harbor launch',
@@ -156,7 +165,7 @@ const copy = {
   tr: {
     lang: 'tr', path: '/tr/', other: { href: '/', label: 'English', lang: 'en', aria: 'View this site in English' },
     title: 'Lumoza Studio — Ankara’dan küçük oyunlar',
-    description: 'Lumoza Studio, Ankara’da küçük bir oyun stüdyosu. Yedi oyunumuz App Store’da: Little Stove, Lamplighter, Sparkle Fleet, Ebru Atelier, Hearthwalker, TradeUp ve Mihenk.',
+    description: 'Lumoza Studio, Ankara’da küçük bir oyun stüdyosu. Sekiz oyunumuz ve uygulamamız App Store’da: Randombeat ve Little Stove’dan Hearthwalker, TradeUp ve Mihenk’e.',
     ogDescription: 'Ankara’daki küçük bir stüdyodan telefon oyunları.',
     ogAlt: 'Lumoza Studio — Ankara’dan küçük oyunlar.',
     locale: 'tr_TR', otherLocale: 'en_US',
@@ -171,7 +180,7 @@ const copy = {
     lead: 'Ankara’da küçük bir stüdyoyuz. İçinde kaybolacağın telefon oyunları yapıyoruz: bir kuyumcu tezgâhı, bir ikinci el pazarı, yürüyen bir ocak.',
     headline: [['Lumoza', ''], ['icon', 'mihenkaynak-icon'], ['küçük', 'rose'], ['icon', 'tradeup-icon'], ['dünyalar', 'teal'], ['kurar.', '']],
     marquee: 'Oyunlarımız',
-    news: { tag: 'Yeni', text: 'Little Stove ve Lamplighter çıktı' },
+    news: { tag: 'Yeni', text: 'Randombeat çıktı' },
     seeGames: 'Oyunlara bak', newTab: ' (yeni sekmede açılır)',
     heroArt: 'Mor bir kuyumcu tezgâhında altın logolu MİHENKAYNAK açılış ekranı.',
     gamesTitle: 'Oyunlarımız',
@@ -199,6 +208,14 @@ const copy = {
         tags: ['Aksiyon', 'Hayatta kalma', 'iOS'], facts: 'iOS · Aksiyon, strateji · Türkçe, İngilizce ve dört dil daha · İlk altı harita ücretsiz, reklamsız',
         store: 'App Store’da görüntüle', href: STORE.son, shots: shots('hearth', 6), video: { src: '/assets/screens/hearth-play.mp4', poster: '/assets/screens/hearth-play.webp', alt: 'Hearthwalker’dan kısa bir oynanış videosu' },
         alts: ['Ocağın kül yaratıklarından oluşan sürüye ateş dalgası göndermesi', 'On iki haritadan birinde yolu kesen bir çini muhafızı', 'Köz Sobası veya Çatallı Köz gibi bir güç seçimi', 'Kül Ormanı’ndan Ana Ocak’a on iki haritalık harita seçimi', 'Ocak, rütbesi ve Sonsuz Yol ile Son Ocak ana ekranı', 'Yerde ateş çatlaklarıyla ilerlemiş bir oyun']
+      },
+      beat: {
+        id: 'beat', name: 'Randombeat', tear: 'RANDOMBEAT', cut: 6, tagline: 'Gülüşünü yaz, ritmini dinle.',
+        status: '28 Kasım 2026’dan beri App Store’da.',
+        text: 'Klavyeye rastgele yazdığın gülüşü kısa bir ritme çevirir. Trap’ten 9/8’liğe ve halaya on iki tarz, Türkçe harflerde darbuka ve zil; arkadaşın da kendi gülüşüyle cevap verir.',
+        tags: ['Müzik', 'Sosyal', 'iOS'], facts: 'iPhone · Müzik · Türkçe arayüz · Ücretsiz, reklamsız, hesap gerekmez',
+        store: 'App Store’da görüntüle', href: STORE.beat, shots: shots('beat', 4),
+        alts: ['Bir gülüş yazıp tuşların dans pisti gibi yanmasını izlemek', 'Arkadaşın kendi gülüşüyle cevap vermesi', 'On iki tarzdan biri olan halayla çalınan bir gülüş', 'Nadir seslerle ritim kartları koleksiyonu']
       },
       stove: {
         id: 'stove', name: 'Little Stove', sub: 'Cozy Dungeon', tagline: 'Küçük ocağı söndürme.',
@@ -236,7 +253,7 @@ const copy = {
       },
       cat: {
         id: 'cat', name: 'Kedi Limanı', tear: 'KEDİ LİMANI', cut: 5, sub: 'İstanbul', subLang: 'tr', tagline: 'Kedileri işe al, İstanbul’u canlandır.',
-        status: 'App Store incelemesinde, çok yakında.',
+        status: 'Yakında App Store’da.',
         text: 'İstanbul’un en çalışkan kedisisin. Balıkçı teknelerinden hamsileri topla, tezgâhını doldur, yardımcı kedileri işe al ve Karaköy’den Kapalıçarşı’ya beş semti canlandır.',
         tags: ['Idle', 'Sıcacık', 'iOS'], facts: 'iPhone · Idle tycoon · Türkçe dahil sekiz dil · Ücretsiz, reklam ve isteğe bağlı satın almalarla',
         launch: 'Çıkınca haber ver', launchSubject: 'Kedi Limanı çıkış haberi',
@@ -305,26 +322,27 @@ const particles = (n, seed) => Array.from({ length: n }, (_, i) => {
   const x = (k * 37 + 11) % 100, y = (k * 53 + 7) % 90, s = [6, 9, 12, 8, 14, 10][i % 6], t = 7 + ((k * 7) % 7), d = -((k * 1.37) % t), dx = ((k * 23) % 80) - 40, r = (k * 47) % 360;
   return `<span style="--x:${x}%;--y:${y}%;--s:${s}px;--t:${t}s;--d:${d.toFixed(2)}s;--dx:${dx}px;--r:${r}deg"></span>`;
 }).join('');
-const FX = { mihenk: particles(26, 1), trade: particles(22, 3), alvera: particles(30, 5), stove: particles(24, 7), sparkle: particles(22, 11), hero: particles(16, 13), ebru: particles(14, 17), lamp: particles(26, 19), cat: particles(30, 23) };
+const FX = { mihenk: particles(26, 1), trade: particles(22, 3), alvera: particles(30, 5), stove: particles(24, 7), sparkle: particles(22, 11), hero: particles(16, 13), beat: particles(20, 29), ebru: particles(14, 17), lamp: particles(26, 19), cat: particles(30, 23) };
 
 // The games hang around the Lumoza card like smaller lamps, each on its own cord; each one leads to its window.
 const HANG = [
-  { id: 'mihenk', icon: 'mihenkaynak-icon', x: 5, c: 0.4, s: 0.38, t: 5.2, d: -1.1, keep: true },
-  { id: 'trade', icon: 'tradeup-icon', x: 13, c: 0.8, s: 0.42, t: 6.4, d: -3.0 },
-  { id: 'son', icon: 'son-ocak-icon', x: 21, c: 0.18, s: 0.4, t: 4.6, d: -2.2 },
-  { id: 'cat', icon: 'cat-harbor-icon', x: 29, c: 0.62, s: 0.42, t: 5.4, d: -4.1 },
-  { id: 'ebru', icon: 'ebru-atelier-icon', x: 37, c: 0.3, s: 0.38, t: 5.7, d: -0.9 },
-  { id: 'stove', icon: 'little-stove-icon', x: 63, c: 0.24, s: 0.42, t: 5.8, d: -0.4 },
-  { id: 'lamp', icon: 'lamplighter-icon', x: 72, c: 0.66, s: 0.4, t: 6.1, d: -2.7 },
-  { id: 'street', icon: 'street-striker-icon', x: 81, c: 0.36, s: 0.36, t: 4.9, d: -3.6, href: '#dev-title', name: 'Street Striker: Zero to Legend' },
-  { id: 'sparkle', icon: 'sparkle-fleet-icon', x: 91, c: 0.82, s: 0.42, t: 6.9, d: -1.8, keep: true }
+  { id: 'mihenk', icon: 'mihenkaynak-icon', x: 5, c: 0.4, s: 0.36, t: 5.2, d: -1.1, keep: true },
+  { id: 'trade', icon: 'tradeup-icon', x: 13, c: 0.8, s: 0.4, t: 6.4, d: -3.0 },
+  { id: 'son', icon: 'son-ocak-icon', x: 21, c: 0.18, s: 0.38, t: 4.6, d: -2.2 },
+  { id: 'cat', icon: 'cat-harbor-icon', x: 29, c: 0.62, s: 0.4, t: 5.4, d: -4.1 },
+  { id: 'ebru', icon: 'ebru-atelier-icon', x: 37, c: 0.3, s: 0.36, t: 5.7, d: -0.9 },
+  { id: 'beat', icon: 'randombeat-icon', x: 63, c: 0.5, s: 0.38, t: 5.1, d: -2.4 },
+  { id: 'stove', icon: 'little-stove-icon', x: 71, c: 0.16, s: 0.4, t: 5.8, d: -0.4 },
+  { id: 'lamp', icon: 'lamplighter-icon', x: 79, c: 0.7, s: 0.38, t: 6.1, d: -2.7 },
+  { id: 'street', icon: 'street-striker-icon', x: 87, c: 0.34, s: 0.34, t: 4.9, d: -3.6, href: '#dev-title', name: 'Street Striker: Zero to Legend' },
+  { id: 'sparkle', icon: 'sparkle-fleet-icon', x: 95, c: 0.84, s: 0.38, t: 6.9, d: -1.8, keep: true }
 ];
 const hangers = (t) => `<ul class="hangers" aria-label="${esc(t.nav.games)}">
           ${HANG.map(h => `<li class="hang${h.keep ? ' is-keep' : ''}" style="--x:${h.x}%;--c:${h.c};--s:${h.s};--t:${h.t}s;--d:${h.d}s"><a href="${h.href || `#g-${h.id}`}" aria-label="${esc(h.name || t.games[h.id].name)}"><span class="hang-cord"></span><img src="/assets/games/${h.icon}.webp" alt="" width="512" height="512" decoding="async"></a></li>`).join('\n          ')}
         </ul>`;
 
 // Each game is a lit window in the dark room: its own colour, its own light, its real screens.
-const FLIP = new Set(['lamp', 'ebru', 'trade', 'cat']);
+const FLIP = new Set(['stove', 'sparkle', 'son', 'mihenk']);
 function exhibit(t, key) {
   const g = key === 'alvera' ? t.web : t.games[key];
   const screens = g.shots || g.wide;
@@ -435,12 +453,12 @@ ${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');i
         <div class="fx fx-stove fx-hero" aria-hidden="true">${FX.hero}</div>
         ${hangers(t)}
         <div class="hero-stage" role="img" aria-label="${esc(t.heroStage)}">
-          <div class="badge"><span class="cord"></span><span class="clip"></span><span class="card"><span class="card-slot"></span><svg class="card-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="#B87076"/><path d="M170 116 V334 Q170 374 210 374 H356" fill="none" stroke="#f4ece0" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><path class="card-spark" d="M330 136 C335 200 346 211 410 216 C346 221 335 232 330 296 C325 232 314 221 250 216 C314 211 325 200 330 136 Z" fill="#70B8A9"/></svg><span class="card-name">Lumoza</span><span class="card-line">Ankara · 2026</span><span class="card-games">${['little-stove-icon', 'lamplighter-icon', 'sparkle-fleet-icon', 'ebru-atelier-icon', 'son-ocak-icon'].map(i => `<img src="/assets/games/${i}.webp" alt="" width="512" height="512" decoding="async">`).join('')}</span></span></div>
+          <div class="badge"><span class="cord"></span><span class="clip"></span><span class="card"><span class="card-slot"></span><svg class="card-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="#B87076"/><path d="M170 116 V334 Q170 374 210 374 H356" fill="none" stroke="#f4ece0" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><path class="card-spark" d="M330 136 C335 200 346 211 410 216 C346 221 335 232 330 296 C325 232 314 221 250 216 C314 211 325 200 330 136 Z" fill="#70B8A9"/></svg><span class="card-name">Lumoza</span><span class="card-line">Ankara · 2026</span><span class="card-games">${['randombeat-icon', 'little-stove-icon', 'lamplighter-icon', 'sparkle-fleet-icon', 'ebru-atelier-icon'].map(i => `<img src="/assets/games/${i}.webp" alt="" width="512" height="512" decoding="async">`).join('')}</span></span></div>
         </div>
         <div class="rail">
           <h1 id="hero-title">${esc(t.h1)}</h1>
           <div class="rail-actions">
-            <a class="news" href="#games"><img src="/assets/games/little-stove-icon.webp" alt="" width="28" height="28" decoding="async"><span><strong>${esc(t.news.tag)}:</strong> ${esc(t.news.text)}</span></a>
+            <a class="news" href="#games"><img src="/assets/games/randombeat-icon.webp" alt="" width="28" height="28" decoding="async"><span><strong>${esc(t.news.tag)}:</strong> ${esc(t.news.text)}</span></a>
             <a class="button" href="#games">${esc(t.seeGames)}</a>
           </div>
         </div>
@@ -448,7 +466,7 @@ ${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');i
 
       <section class="room" id="games" aria-labelledby="out-title">
         <h2 class="room-title" id="out-title">${esc(t.outTitle)}</h2>
-${['stove', 'lamp', 'sparkle', 'ebru', 'son', 'trade', 'mihenk'].map(k => exhibit(t, k)).join('\n')}
+${['beat', 'stove', 'lamp', 'sparkle', 'ebru', 'son', 'trade', 'mihenk'].map(k => exhibit(t, k)).join('\n')}
       </section>
 
       <section class="room" aria-labelledby="soon-title">
@@ -483,8 +501,8 @@ ${exhibit(t, 'alvera')}
           <p class="founder"><strong>${esc(t.founder)}</strong><span>${esc(t.founderRole)}</span></p>
         </div>
         <ul class="studio-wall" aria-label="${esc(t.wallLabel)}">
-          ${[['mihenkaynak-icon', 'Mihenk'], ['tradeup-icon', 'TradeUp'], 'count', ['son-ocak-icon', 'Hearthwalker'], 'logo', ['ebru-atelier-icon', 'Ebru Atelier'], ['little-stove-icon', 'Little Stove'], ['sparkle-fleet-icon', 'Sparkle Fleet'], ['lamplighter-icon', 'Lamplighter']].map(w => w === 'count'
-            ? `<li class="wall-count"><strong>7</strong><span>${esc(t.wallOut)}</span></li>`
+          ${[['mihenkaynak-icon', 'Mihenk'], ['tradeup-icon', 'TradeUp'], 'count', ['son-ocak-icon', 'Hearthwalker'], ['ebru-atelier-icon', 'Ebru Atelier'], 'logo', ['little-stove-icon', 'Little Stove'], ['sparkle-fleet-icon', 'Sparkle Fleet'], ['lamplighter-icon', 'Lamplighter'], ['randombeat-icon', 'Randombeat'], ['cat-harbor-icon', 'Cat Harbor'], ['street-striker-icon', 'Street Striker']].map(w => w === 'count'
+            ? `<li class="wall-count"><strong>8</strong><span>${esc(t.wallOut)}</span></li>`
             : w === 'logo' ? `<li class="wall-logo"><img src="/assets/brand/lumoza-app-icon-720.webp" alt="Lumoza" width="720" height="720" loading="lazy" decoding="async"></li>`
             : `<li><img src="/assets/games/${w[0]}.webp" alt="${esc(w[1])}" width="512" height="512" loading="lazy" decoding="async"></li>`).join('\n          ')}
         </ul>
@@ -526,13 +544,13 @@ ${exhibit(t, 'alvera')}
 
 // The newest game: iPhone Safari shows Apple's own App Store banner for it, and the hero carries a small "New" link.
 // When the next game ships, change NEWEST_APP, the news copy and the link above.
-const NEWEST_APP = '6834639531';
+const NEWEST_APP = '6838036705';
 
 // Umami (cookie-free visitor statistics). Only counts on the live domain, so local previews stay out of the numbers.
 const UMAMI_ID = '3e47b2d9-33f6-4f79-bcc1-4573aa4d9d38';
 
 // Name the clicks worth counting: which game's store page, project sites, launch news, email, language.
-const GAME_OF = { id6808742428: 'mihenk', id6811362281: 'tradeup', id6818167497: 'hearthwalker', id6831248272: 'little-stove', id6831298282: 'sparkle-fleet', id6832235956: 'ebru-atelier', id6834639531: 'lamplighter', id6835577811: 'cat-harbor' };
+const GAME_OF = { id6808742428: 'mihenk', id6811362281: 'tradeup', id6818167497: 'hearthwalker', id6831248272: 'little-stove', id6831298282: 'sparkle-fleet', id6832235956: 'ebru-atelier', id6834639531: 'lamplighter', id6835577811: 'cat-harbor', id6838036705: 'randombeat' };
 function track(html, lang) {
   return html.replace(/<(a|button)\b([^>]*)>/g, (tag, name, attrs) => {
     if (attrs.includes('data-umami-event')) return tag;
