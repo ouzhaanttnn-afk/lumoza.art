@@ -97,55 +97,35 @@ if (!calm && !CSS.supports('animation-timeline', 'view()')) {
 }
 
 // The hanging card is a small pendulum: it sways on its own and can be grabbed and thrown.
-// A few lines of physics instead of a physics engine, and it only runs while the hero is on screen.
+// The whole badge (cord, clip and card) turns around the top of its cord, so nothing ever leaves its place
+// in the layout (no layout shift); it only runs while the hero is on screen.
 const stage = document.querySelector('.hero-stage');
 const badge = stage && stage.querySelector('.badge');
 if (!calm && stage && badge) {
   const card = badge.querySelector('.card');
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const line = document.createElementNS(svgNS, 'svg');
-  line.setAttribute('class', 'cord-line');
-  line.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(svgNS, 'line');
-  line.append(path);
-  let w, h, cord, ax, theta = 0.12, omega = 0, grab = null, running = false, visible = false, last = 0, t = 0;
-
-  const build = () => {
-    stage.classList.remove('is-physics');
-    card.style.width = ''; card.style.transform = '';
-    w = card.offsetWidth; h = card.offsetHeight;
-    cord = badge.querySelector('.cord').offsetHeight + badge.querySelector('.clip').offsetHeight;
-    ax = stage.clientWidth / 2;
-    card.style.width = w + 'px';
-    stage.classList.add('is-physics');
-    if (!line.isConnected) stage.append(line);
-  };
-  const draw = () => {
-    const s = Math.sin(theta), c = Math.cos(theta);
-    const tx = ax + cord * s, ty = cord * c;              // where the cord meets the card
-    const cx = tx + (h / 2) * s, cy = ty + (h / 2) * c;    // the card's centre
-    card.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px) rotate(${-theta}rad)`;
-    path.setAttribute('x1', ax); path.setAttribute('y1', 0);
-    path.setAttribute('x2', tx); path.setAttribute('y2', ty);
-  };
+  let theta = 0.08, omega = 0, grab = null, running = false, visible = false, last = 0, t = 0, length = 300;
+  const draw = () => { badge.style.transform = `rotate(${-theta}rad)`; };
   const step = (now) => {
     if (!running) return;
     const dt = Math.min(0.033, (now - (last || now)) / 1000) || 0.016; last = now; t += dt;
     if (!grab) {
-      const L = (cord + h / 2) / 160;                      // metres-ish, tuned for a gentle period
+      const L = length / 160;
       const breeze = 0.35 * Math.sin(t * 1.1);             // keeps it swaying a little on its own
       omega += (-(9.8 / L) * Math.sin(theta) - 0.9 * omega + breeze) * dt;
       theta += omega * dt;
-      if (Math.abs(theta) > 0.9) { theta = Math.sign(theta) * 0.9; omega *= -0.35; }   // a soft stop, so a hard throw never flings it off screen
+      if (Math.abs(theta) > 0.9) { theta = Math.sign(theta) * 0.9; omega *= -0.35; }   // a soft stop
     }
     draw();
     requestAnimationFrame(step);
   };
   const sync = () => {
     const go = visible && !document.documentElement.dataset.still;
-    if (go && !running) { running = true; last = 0; requestAnimationFrame(step); } else if (!go) running = false;
+    if (go && !running) { running = true; last = 0; badge.classList.add('is-live'); requestAnimationFrame(step); } else if (!go) running = false;
   };
-  const angleAt = (e) => { const r = stage.getBoundingClientRect(); return Math.max(-0.9, Math.min(0.9, Math.atan2(e.clientX - r.left - ax, Math.max(20, e.clientY - r.top)))); };
+  const angleAt = (e) => {
+    const r = stage.getBoundingClientRect();
+    return Math.max(-0.9, Math.min(0.9, Math.atan2(e.clientX - (r.left + r.width / 2), Math.max(20, e.clientY - r.top))));
+  };
   card.addEventListener('pointerdown', (e) => { grab = { a: theta, at: performance.now() }; omega = 0; card.setPointerCapture(e.pointerId); card.classList.add('is-grabbed'); });
   card.addEventListener('pointermove', (e) => {
     if (!grab) return;
@@ -157,16 +137,9 @@ if (!calm && stage && badge) {
   const release = () => { if (grab) { grab = null; omega = Math.max(-3.5, Math.min(3.5, omega)); card.classList.remove('is-grabbed'); } };
   card.addEventListener('pointerup', release);
   card.addEventListener('pointercancel', release);
-
-  const start = () => {
-    build();
-    if (w > stage.clientWidth * 0.8) { stage.classList.remove('is-physics'); card.style.width = ''; return setTimeout(start, 300); }
-    draw();
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
-  };
+  const measure = () => { length = badge.offsetHeight * 0.75; };
+  measure();
+  addEventListener('resize', measure);
   addEventListener('lumoza-motion', sync);
-  const ready = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
-  if (document.readyState === 'complete') ready(); else addEventListener('load', ready, { once: true });
-  let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (w) { build(); draw(); } }, 200); });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
 }

@@ -71,15 +71,12 @@ button{font:inherit;color:inherit}
 .card-games{display:flex;gap:6px;margin-top:.6rem}
 .card .card-games img{width:30px;height:30px;border-radius:8px;box-shadow:0 0 0 1.5px #ffffffb3} /* taste-skill-ignore */
 .badge:hover{animation-duration:2.2s}
+/* With the script running, the badge is turned by the pendulum in main.js instead of the CSS swing. */
+.badge.is-live{animation:none;will-change:transform}
+.badge.is-live .card{cursor:grab;touch-action:none;user-select:none}
+.badge.is-live .card.is-grabbed{cursor:grabbing}
 @keyframes swing{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
 
-/* With Matter.js running, the card is placed by the physics and the cord is drawn as a line. */
-.hero-stage.is-physics .badge{inset:0;width:auto;margin:0;animation:none;transform:none}
-.hero-stage.is-physics .cord,.hero-stage.is-physics .clip{visibility:hidden}
-.hero-stage.is-physics .card{position:absolute;left:0;top:0;margin:0;cursor:grab;touch-action:none;user-select:none;will-change:transform}
-.hero-stage.is-physics .card.is-grabbed{cursor:grabbing}
-.cord-line{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-.cord-line line{stroke:var(--muted);stroke-width:3;stroke-linecap:round}
 .card-spark{transform-box:fill-box;transform-origin:center;animation:glimmer 3.4s ease-in-out infinite}
 @keyframes glimmer{0%,70%,100%{transform:scale(1) rotate(0)}80%{transform:scale(1.25) rotate(45deg)}90%{transform:scale(.9) rotate(80deg)}}
 
