@@ -476,13 +476,21 @@ ${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');i
 
       <section class="room" id="games" aria-labelledby="out-title">
         <h2 class="room-title" id="out-title">${esc(t.outTitle)}</h2>
-${['beat', 'stove', 'lamp', 'sparkle', 'ebru', 'son', 'trade', 'mihenk'].map((k, i) => exhibit(t, k, i === 0)).join('\n')}
+        <div class="exhibit-grid">
+${['beat', 'stove', 'lamp', 'sparkle', 'ebru', 'son', 'trade', 'mihenk'].map((k, i) => exhibit(t, k, i < 2)).join('\n')}
+        </div>
       </section>
 
-      <section class="room" aria-labelledby="soon-title">
-        <h2 class="room-title" id="soon-title">${esc(t.soonTitle)}</h2>
+      <div class="pair">
+        <section class="room" aria-labelledby="soon-title">
+          <h2 class="room-title" id="soon-title">${esc(t.soonTitle)}</h2>
 ${exhibit(t, 'cat')}
-      </section>
+        </section>
+        <section class="room" aria-labelledby="web-title">
+          <h2 class="room-title" id="web-title">${esc(t.webTitle)}</h2>
+${exhibit(t, 'alvera')}
+        </section>
+      </div>
 
       <section class="room oven" aria-labelledby="dev-title">
         <h2 class="room-title" id="dev-title">${esc(t.devTitle)}</h2>
@@ -494,11 +502,6 @@ ${exhibit(t, 'cat')}
             <p class="oven-status">${esc(d.pill)}</p>
           </li>`).join('\n          ')}
         </ul>
-      </section>
-
-      <section class="room" aria-labelledby="web-title">
-        <h2 class="room-title" id="web-title">${esc(t.webTitle)}</h2>
-${exhibit(t, 'alvera')}
       </section>
 
       <section class="studio" id="studio" aria-labelledby="studio-title">

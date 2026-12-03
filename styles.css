@@ -132,6 +132,16 @@ button{font:inherit;color:inherit}
 .tear-b{left:50%}
 .window{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(64px,8vw,120px) clamp(24px,4vw,64px) clamp(32px,4vw,64px);border-radius:28px;background:var(--pl);color:#fff}
 .is-flip .media{order:2}
+/* Two games side by side (owner, 2026-12-04: less scrolling). Each window stacks its screens over its text,
+   the torn name is set smaller so both halves fit half the page, and a row's windows share one height. */
+.exhibit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(64px,6vw,104px) var(--m);align-items:stretch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--m);padding:var(--gap) var(--m) 0}
+.pair>.room{padding:0;display:flex;flex-direction:column}
+.exhibit-grid>.exhibit,.pair .exhibit{--display:clamp(2rem,4.3vw,4.5rem);display:flex;flex-direction:column;margin-top:0}
+.pair .exhibit{flex:1}
+.exhibit-grid .window,.pair .window{flex:1;grid-template-columns:1fr;align-content:start;gap:clamp(24px,2.6vw,40px);padding:clamp(48px,4.6vw,72px) clamp(20px,2.6vw,40px) clamp(24px,2.6vw,40px)}
+.exhibit-grid .is-flip .media,.pair .is-flip .media{order:0}
+.exhibit-grid .info,.pair .info{max-width:none}
 .media{position:relative;z-index:2;min-width:0}
 .media-phone{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,1.4vw,20px)}
 .frame{display:block;width:31%;height:auto;aspect-ratio:540/1169;border-radius:18px;object-fit:cover;transition:opacity .25s}
@@ -284,6 +294,11 @@ button{font:inherit;color:inherit}
   .info{max-width:60ch}
   .studio-copy{grid-column:1/-1}
   .studio-wall{grid-column:1/-1;margin-top:48px;max-width:560px}
+}
+@media(max-width:900px){
+  .exhibit-grid,.pair{grid-template-columns:1fr}
+  .exhibit-grid>.exhibit,.pair .exhibit{--display:clamp(2rem,8.6vw,8.5rem)}
+  .pair{row-gap:var(--gap)}
 }
 @media(max-width:640px){
   .hero{--card-w:min(44vw,190px);min-height:0}
