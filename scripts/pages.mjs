@@ -45,7 +45,7 @@ const copy = {
     gamesTitle: 'Our games',
     games: {
       mihenk: {
-        id: 'mihenk', name: 'Mihenk', tear: 'MİHENK', sub: 'Jeweler Simulator', tagline: 'Weigh the gold. Read the customer.',
+        id: 'mihenk', storeName: 'Mihenk: Jeweler Simulator', name: 'Mihenk', tear: 'MİHENK', sub: 'Jeweler Simulator', tagline: 'Weigh the gold. Read the customer.',
         status: 'On the App Store since 14 September 2026.',
         text: 'Run a little goldsmith’s shop. Test and weigh the gold, haggle with every customer and make a name for yourself in a market where prices never sit still.',
         facts: 'iOS · Simulation · Turkish and English · Free, with optional upgrades', tags: ['Simulation', 'iOS', 'Android soon'],
@@ -53,7 +53,7 @@ const copy = {
         alts: ['A customer asks for 7.5 grams of gold at the counter', 'The shop dashboard with cash, risks and the day’s sales', 'The finance view with cash, profit and stock lines', 'A restock dialog listing gram gold and Turkish gold coins', 'The stock list with price, margin and sell-through for each piece', 'The workshop with repairs and custom engraving orders', 'The market view with premium packs']
       },
       trade: {
-        id: 'trade', name: 'TradeUp', tagline: 'Read the market. Trade your way up.',
+        id: 'trade', storeName: 'TradeUp: Zero to Home', name: 'TradeUp', tagline: 'Read the market. Trade your way up.',
         status: 'On the App Store since 14 October 2026.',
         text: 'Start with almost nothing in a busy secondhand market. Spot the good deals, haggle, fix things up, sell them on and climb all the way to a home of your own.',
         facts: 'iOS · Strategy, simulation · English, Turkish, German and Spanish · Free, with optional upgrades', tags: ['Strategy', 'Simulation', 'iOS'],
@@ -61,7 +61,7 @@ const copy = {
         alts: ['The live market with listings, prices and a filter bar', 'The portfolio with items prepared for sale', 'The path to a first home with savings and house options', 'An item story with a haggle slider and a seller offer', 'Choosing a character and a career style']
       },
       son: {
-        id: 'son', name: 'Hearthwalker', sub: 'Horde Survivor', tagline: 'You don’t carry the fire. You are the fire.',
+        id: 'son', storeName: 'Hearthwalker: Horde Survivor', name: 'Hearthwalker', sub: 'Horde Survivor', tagline: 'You don’t carry the fire. You are the fire.',
         status: 'On the App Store since 5 November 2026.',
         text: 'You are a living hearth, born in an Anatolian tile workshop. Walk to gather embers, stop to guard, then send a wave of fire through the ash. Twelve maps, 57 powers, ten hearths.',
         tags: ['Action', 'Survival', 'iOS'], facts: 'iOS · Action, strategy · English, Turkish and four more · First six maps free, no ads',
@@ -69,7 +69,7 @@ const copy = {
         alts: ['The hearth sending a wave of fire into a horde of ash creatures', 'A tile guardian blocking the road on one of the twelve maps', 'Choosing a power such as Ember Stove or Forked Ember', 'The map picker with twelve maps from Ash Forest to the Mother Hearth', 'The Son Ocak home screen with the hearth, its rank and the Endless Road', 'A late run with cracks of fire across the ground']
       },
       beat: {
-        id: 'beat', name: 'Randombeat', tear: 'RANDOMBEAT', cut: 6, tagline: 'Type your laugh. Hear your beat.',
+        id: 'beat', storeName: 'Randombeat', name: 'Randombeat', tear: 'RANDOMBEAT', cut: 6, tagline: 'Type your laugh. Hear your beat.',
         status: 'On the App Store since 28 November 2026.',
         text: 'Turns the random keyboard laugh you type into a short beat. Twelve styles from trap to Turkish 9/8 and halay, darbuka for Turkish letters, and your friend can answer with their own laugh.',
         tags: ['Music', 'Social', 'iOS'], facts: 'iPhone · Music · Turkish interface · Free, no ads, no account',
@@ -77,7 +77,7 @@ const copy = {
         alts: ['Typing a laugh and watching the keys light up as a dance floor', 'A friend answering with their own laugh', 'A laugh played as halay, one of twelve styles', 'The collection of beat cards with rare sounds']
       },
       stove: {
-        id: 'stove', name: 'Little Stove', sub: 'Cozy Dungeon', tagline: 'Keep the little stove burning.',
+        id: 'stove', storeName: 'Little Stove: Cozy Dungeon', name: 'Little Stove', sub: 'Cozy Dungeon', tagline: 'Keep the little stove burning.',
         status: 'On the App Store since 16 November 2026.',
         text: 'One ember is left deep underground, and you are its keeper. Gather coal in the dark, hurry back before the fire goes out and warm five giant bosses instead of beating them, across 25 floors.',
         tags: ['Roguelite', 'Cozy', 'iOS'], facts: 'iPhone · Roguelite, action · English and Turkish · First chapter free, no ads',
@@ -86,7 +86,7 @@ const copy = {
         alts: ['The stove and its ring of light on a city floor, saying daylight is waiting', 'The road map from the Ash Cellar up through the caves to the city', 'Choosing one of three parts to add to the stove', 'A crystal floor where the stove’s light bends through the crystals', 'A floor of lava cracks on the long way to the surface', 'The camp with the workshop, quests, road map and collection']
       },
       lamp: {
-        id: 'lamp', name: 'Lamplighter', sub: 'Night Street', tagline: 'Light the lamps. Bring the street back.',
+        id: 'lamp', storeName: 'Lamplighter: Night Street', name: 'Lamplighter', sub: 'Night Street', tagline: 'Light the lamps. Bring the street back.',
         status: 'On the App Store since 16 November 2026.',
         text: 'The neighbourhood went dark and the zombies came out. Walk with one thumb, stand under a street lamp to light it and watch the street wake up again, across 12 streets with 8 neighbours to rescue.',
         tags: ['Action', 'Survival', 'iOS'], facts: 'iPhone · Action, roguelite · English and Turkish · Free, one thumb, portrait',
@@ -94,7 +94,7 @@ const copy = {
         alts: ['A lit street with fairy lights and zombies burning in the lamplight', 'The lamplighter lighting a lamp in a ring of light', 'A crowd of zombies coming down the street', 'Choosing a new card after a level up', 'The lamplighter meeting a neighbour under a lamp', 'Dawn breaks over the rescued street']
       },
       sparkle: {
-        id: 'sparkle', name: 'Sparkle Fleet', tagline: 'Every old ship deserves to shine again.',
+        id: 'sparkle', storeName: 'Sparkle Fleet', name: 'Sparkle Fleet', tagline: 'Every old ship deserves to shine again.',
         status: 'On the App Store since 15 November 2026.',
         text: 'Start on a tiny city ferry with a hand scraper and end up making a giant cruise ship shine with your own robots and drones. Four ships, 24 levels, no timers. Strangely relaxing.',
         tags: ['Cleaning', 'Relaxing', 'iOS'], facts: 'iPhone · Cleaning simulation · English and Turkish · Paid once, works offline',
@@ -103,7 +103,7 @@ const copy = {
         alts: ['Cleaning the bow deck of a small ferry, 21 percent done', 'The passenger saloon with rows of wooden benches', 'Pressure-washing the night ferry’s restaurant', 'The car deck with vans and a yellow floor machine', 'The pool deck of the cruise ship', 'The theatre with rows of red seats']
       },
       ebru: {
-        id: 'ebru', name: 'Ebru Atelier', sub: 'Color Puzzle', tagline: 'Sort the colors. Reveal the marbling.',
+        id: 'ebru', storeName: 'Ebru Atelier: Color Puzzle', name: 'Ebru Atelier', sub: 'Color Puzzle', tagline: 'Sort the colors. Reveal the marbling.',
         status: 'On the App Store since 9 November 2026.',
         text: 'A color sort puzzle with a Turkish twist: mix two colors in the bowl to make a new one, and finish each chapter to reveal a real ebru marbling painting. 500 levels in 26 chapters, and a new marbling every day.',
         tags: ['Puzzle', 'Relaxing', 'iOS'], facts: 'iPhone · Puzzle · English and Turkish · Free, ads can be removed',
@@ -186,7 +186,7 @@ const copy = {
     gamesTitle: 'Oyunlarımız',
     games: {
       mihenk: {
-        id: 'mihenk', name: 'Mihenk', tear: 'MİHENK', sub: 'Jeweler Simulator', tagline: 'Altını tart. Müşteriyi oku.',
+        id: 'mihenk', storeName: 'Mihenk: Jeweler Simulator', name: 'Mihenk', tear: 'MİHENK', sub: 'Jeweler Simulator', tagline: 'Altını tart. Müşteriyi oku.',
         status: '14 Eylül 2026’dan beri App Store’da.',
         text: 'Küçük bir kuyumcu dükkânı işlet. Altını test et, tart, her müşteriyle pazarlık yap ve fiyatların hiç durmadığı bir piyasada adını duyur.',
         facts: 'iOS · Simülasyon · Türkçe ve İngilizce · Ücretsiz, isteğe bağlı paketlerle', tags: ['Simülasyon', 'iOS', 'Android yakında'],
@@ -194,7 +194,7 @@ const copy = {
         alts: ['Tezgâhta 7,5 gram altın isteyen bir müşteri', 'Nakit, riskler ve günün satışlarıyla dükkân paneli', 'Nakit, kâr ve stok satırlarıyla finans ekranı', 'Gram altın ve ziynet altınlarını listeleyen stok temin penceresi', 'Her parçanın fiyatı, marjı ve satış hızıyla stok listesi', 'Tamir ve özel gravür siparişleriyle atölye', 'Premium paketlerin göründüğü market ekranı']
       },
       trade: {
-        id: 'trade', name: 'TradeUp', tagline: 'Piyasayı oku. Basamak basamak yüksel.',
+        id: 'trade', storeName: 'TradeUp: Zero to Home', name: 'TradeUp', tagline: 'Piyasayı oku. Basamak basamak yüksel.',
         status: '14 Ekim 2026’dan beri App Store’da.',
         text: 'Hareketli bir ikinci el pazarına neredeyse sıfırdan gir. İyi fırsatları yakala, pazarlık et, eşyaları toparlayıp yeniden sat ve kendi evine kadar yüksel.',
         facts: 'iOS · Strateji, simülasyon · Türkçe, İngilizce, Almanca ve İspanyolca · Ücretsiz, isteğe bağlı paketlerle', tags: ['Strateji', 'Simülasyon', 'iOS'],
@@ -202,7 +202,7 @@ const copy = {
         alts: ['İlanlar, fiyatlar ve filtre çubuğuyla canlı pazar', 'Satışa hazırlanan ürünlerle portföy', 'Birikim ve ev seçenekleriyle ilk eve giden yol', 'Pazarlık çubuğu ve satıcı teklifiyle bir ürünün hikâyesi', 'Karakter ve kariyer tarzı seçimi']
       },
       son: {
-        id: 'son', name: 'Hearthwalker', sub: 'Son Ocak', subLang: 'tr', tagline: 'Ateşi taşımıyorsun. Ateş sensin.',
+        id: 'son', storeName: 'Hearthwalker: Horde Survivor', name: 'Hearthwalker', sub: 'Son Ocak', subLang: 'tr', tagline: 'Ateşi taşımıyorsun. Ateş sensin.',
         status: '5 Kasım 2026’dan beri App Store’da.',
         text: 'Anadolu’da bir çini atölyesinde doğmuş canlı bir ocaksın. Yürüyüp köz topla, durup korun, sonra ateş dalgasını külün içine gönder. 12 harita, 57 güç, 10 ocak.',
         tags: ['Aksiyon', 'Hayatta kalma', 'iOS'], facts: 'iOS · Aksiyon, strateji · Türkçe, İngilizce ve dört dil daha · İlk altı harita ücretsiz, reklamsız',
@@ -210,7 +210,7 @@ const copy = {
         alts: ['Ocağın kül yaratıklarından oluşan sürüye ateş dalgası göndermesi', 'On iki haritadan birinde yolu kesen bir çini muhafızı', 'Köz Sobası veya Çatallı Köz gibi bir güç seçimi', 'Kül Ormanı’ndan Ana Ocak’a on iki haritalık harita seçimi', 'Ocak, rütbesi ve Sonsuz Yol ile Son Ocak ana ekranı', 'Yerde ateş çatlaklarıyla ilerlemiş bir oyun']
       },
       beat: {
-        id: 'beat', name: 'Randombeat', tear: 'RANDOMBEAT', cut: 6, tagline: 'Gülüşünü yaz, ritmini dinle.',
+        id: 'beat', storeName: 'Randombeat', name: 'Randombeat', tear: 'RANDOMBEAT', cut: 6, tagline: 'Gülüşünü yaz, ritmini dinle.',
         status: '28 Kasım 2026’dan beri App Store’da.',
         text: 'Klavyeye rastgele yazdığın gülüşü kısa bir ritme çevirir. Trap’ten 9/8’liğe ve halaya on iki tarz, Türkçe harflerde darbuka ve zil; arkadaşın da kendi gülüşüyle cevap verir.',
         tags: ['Müzik', 'Sosyal', 'iOS'], facts: 'iPhone · Müzik · Türkçe arayüz · Ücretsiz, reklamsız, hesap gerekmez',
@@ -218,7 +218,7 @@ const copy = {
         alts: ['Bir gülüş yazıp tuşların dans pisti gibi yanmasını izlemek', 'Arkadaşın kendi gülüşüyle cevap vermesi', 'On iki tarzdan biri olan halayla çalınan bir gülüş', 'Nadir seslerle ritim kartları koleksiyonu']
       },
       stove: {
-        id: 'stove', name: 'Little Stove', sub: 'Cozy Dungeon', tagline: 'Küçük ocağı söndürme.',
+        id: 'stove', storeName: 'Little Stove: Cozy Dungeon', name: 'Little Stove', sub: 'Cozy Dungeon', tagline: 'Küçük ocağı söndürme.',
         status: '16 Kasım 2026’dan beri App Store’da.',
         text: 'Yerin dibinde tek bir köz kaldı ve onun bekçisi sensin. Karanlıkta kömür topla, ateş sönmeden geri koş ve beş dev boss’u yenmek yerine ısıt: 25 kat boyunca.',
         tags: ['Roguelite', 'Sıcacık', 'iOS'], facts: 'iPhone · Roguelite, aksiyon · Türkçe ve İngilizce · İlk bölüm ücretsiz, reklamsız',
@@ -227,7 +227,7 @@ const copy = {
         alts: ['Bir şehir katında ocak ve ışık halkası: gün ışığı bekliyor diyor', 'Kül Mahzeni’nden mağaralardan geçip şehre çıkan yol haritası', 'Ocağa eklenecek üç parçadan birini seçmek', 'Ocağın ışığının kristallerden kırıldığı bir kristal kat', 'Yüzeye giden uzun yolda lav çatlaklarıyla bir kat', 'Atölye, görevler, yol haritası ve koleksiyonla kamp']
       },
       lamp: {
-        id: 'lamp', name: 'Lamplighter', sub: 'Night Street', tagline: 'Lambaları yak, sokağı geri getir.',
+        id: 'lamp', storeName: 'Lamplighter: Night Street', name: 'Lamplighter', sub: 'Night Street', tagline: 'Lambaları yak, sokağı geri getir.',
         status: '16 Kasım 2026’dan beri App Store’da.',
         text: 'Mahallenin ışıkları söndü, zombiler sokağa döküldü. Tek parmakla yürü, bir sokak lambasının altında durup onu yak ve sokağın yeniden canlandığını izle: 12 sokak, kurtarılacak 8 komşu.',
         tags: ['Aksiyon', 'Hayatta kalma', 'iOS'], facts: 'iPhone · Aksiyon, roguelite · Türkçe ve İngilizce · Ücretsiz, tek parmak, dikey',
@@ -235,7 +235,7 @@ const copy = {
         alts: ['Süs ışıklarıyla aydınlanmış bir sokak, lamba ışığında yanan zombiler', 'Fenercinin ışık halkası içinde bir lambayı yakması', 'Sokaktan gelen bir zombi kalabalığı', 'Seviye atlayınca yeni bir kart seçmek', 'Fenercinin bir lambanın altında bir komşuyla buluşması', 'Kurtarılan sokağın üstünde şafak sökmesi']
       },
       sparkle: {
-        id: 'sparkle', name: 'Sparkle Fleet', tagline: 'Her eski gemi yeniden parlamayı hak eder.',
+        id: 'sparkle', storeName: 'Sparkle Fleet', name: 'Sparkle Fleet', tagline: 'Her eski gemi yeniden parlamayı hak eder.',
         status: '15 Kasım 2026’dan beri App Store’da.',
         text: 'Küçük bir şehir vapurunda elinde bir kazıyıcıyla başla, sonunda kendi robot ve dronlarınla dev bir yolcu gemisini pırıl pırıl yap. 4 gemi, 24 seviye, acele yok. Tuhaf biçimde rahatlatıcı.',
         tags: ['Temizlik', 'Rahatlatıcı', 'iOS'], facts: 'iPhone · Temizlik simülasyonu · Türkçe ve İngilizce · Tek seferlik ücret, internetsiz oynanır',
@@ -244,7 +244,7 @@ const copy = {
         alts: ['Küçük bir vapurun baş güvertesini temizlemek, yüzde 21 bitti', 'Sıra sıra ahşap banklarıyla yolcu salonu', 'Gece vapurunun restoranını basınçlı suyla yıkamak', 'Minibüsler ve sarı zemin makinesiyle araba güvertesi', 'Yolcu gemisinin havuz güvertesi', 'Sıra sıra kırmızı koltuklarıyla tiyatro']
       },
       ebru: {
-        id: 'ebru', name: 'Ebru Atelier', sub: 'Color Puzzle', tagline: 'Renkleri ayır, ebruyu ortaya çıkar.',
+        id: 'ebru', storeName: 'Ebru Atelier: Color Puzzle', name: 'Ebru Atelier', sub: 'Color Puzzle', tagline: 'Renkleri ayır, ebruyu ortaya çıkar.',
         status: '9 Kasım 2026’dan beri App Store’da.',
         text: 'Türk ebru sanatıyla buluşan bir renk ayırma bulmacası: kasede iki rengi karıştırıp yenisini yap, her bölümün sonunda gerçek bir ebru tablosu ortaya çıksın. 26 bölümde 500 seviye ve her gün yeni bir ebru.',
         tags: ['Bulmaca', 'Rahatlatıcı', 'iOS'], facts: 'iPhone · Bulmaca · Türkçe ve İngilizce · Ücretsiz, reklamlar kaldırılabilir',
@@ -390,13 +390,20 @@ function exhibit(t, key) {
 function render(t) {
   const url = `https://lumoza.art${t.path}`;
   const sameAs = t.lang === 'en' ? 'https://lumoza.art/' : 'https://lumoza.art/tr/';
-  const jsonld = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'Organization', name: 'Lumoza Studio', alternateName: 'Lumoza', url: sameAs,
+  // Structured data: the studio, and each released game as an iPhone app, so search engines can tell what is here.
+  const org = { '@type': 'Organization', '@id': 'https://lumoza.art/#studio', name: 'Lumoza Studio', alternateName: 'Lumoza', url: sameAs,
     logo: 'https://lumoza.art/assets/brand/lumoza-app-icon.png', email: EMAIL,
-    description: t.lang === 'en' ? 'Independent game and product studio.' : 'Bağımsız oyun ve ürün stüdyosu.',
+    description: t.lang === 'en' ? 'A tiny independent game studio in Ankara, Türkiye.' : 'Ankara’da küçük, bağımsız bir oyun stüdyosu.',
     address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' },
-    founder: { '@type': 'Person', name: 'Oğuzhan Alper Tosun' }
-  });
+    founder: { '@type': 'Person', name: 'Oğuzhan Alper Tosun' },
+    sameAs: ['https://apps.apple.com/developer/id6808742430'] };
+  const apps = Object.values(t.games).filter(g => g.href).map(g => ({
+    '@type': 'MobileApplication', name: g.storeName || g.name, url: g.href, operatingSystem: 'iOS',
+    applicationCategory: g.id === 'beat' ? 'MultimediaApplication' : 'GameApplication', description: g.text, inLanguage: t.lang,
+    image: `https://lumoza.art/assets/games/${ICON[g.id]}.webp`, author: { '@id': 'https://lumoza.art/#studio' },
+    offers: { '@type': 'Offer', price: g.id === 'sparkle' ? '3.99' : '0', priceCurrency: 'USD' }
+  }));
+  const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, ...apps] });
   return `<!doctype html>
 <html lang="${t.lang}">
   <head>
@@ -544,6 +551,7 @@ ${exhibit(t, 'alvera')}
 
 // The newest game: iPhone Safari shows Apple's own App Store banner for it, and the hero carries a small "New" link.
 // When the next game ships, change NEWEST_APP, the news copy and the link above.
+const ICON = { mihenk: 'mihenkaynak-icon', trade: 'tradeup-icon', son: 'son-ocak-icon', stove: 'little-stove-icon', sparkle: 'sparkle-fleet-icon', ebru: 'ebru-atelier-icon', lamp: 'lamplighter-icon', beat: 'randombeat-icon' };
 const NEWEST_APP = '6838036705';
 
 // Umami (cookie-free visitor statistics). Only counts on the live domain, so local previews stay out of the numbers.
@@ -572,6 +580,15 @@ export async function writePages(root) {
   await mkdir(resolve(root, 'tr'), { recursive: true });
   await writeFile(resolve(root, 'index.html'), track(render(copy.en), 'en'));
   await writeFile(resolve(root, 'tr/index.html'), track(render(copy.tr), 'tr'));
+  // The sitemap carries the build date, so search engines see when the page last changed.
+  const day = new Date().toISOString().slice(0, 10);
+  const alt = `<xhtml:link rel="alternate" hreflang="en" href="https://lumoza.art/"/><xhtml:link rel="alternate" hreflang="tr" href="https://lumoza.art/tr/"/>`;
+  await writeFile(resolve(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://lumoza.art/</loc><lastmod>${day}</lastmod>${alt}</url>
+<url><loc>https://lumoza.art/tr/</loc><lastmod>${day}</lastmod>${alt}</url>
+</urlset>
+`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
