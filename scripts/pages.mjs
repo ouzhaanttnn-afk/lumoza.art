@@ -31,7 +31,7 @@ const copy = {
     skip: 'Skip to content', homeAria: 'Lumoza, back to top', navAria: 'Main navigation',
     nav: { games: 'Games', studio: 'Studio', contact: 'Contact' },
     h1: 'Lumoza Studio',
-    outTitle: 'Out now', soonTitle: 'Coming soon',
+    outTitle: 'Out now', motionOff: 'Pause motion', motionOn: 'Play motion', soonTitle: 'Coming soon',
     contactText: 'We read every email, and we love hearing what you played.', contactAction: 'Write to us',
     photoAlt: 'Ankara at dusk: lit windows and a lakeside pavilion in a city park',
     photoCredit: 'Photo of Ankara: “Ankara by night 2013” by OscarKosy, CC BY-SA 3.0, via Wikimedia Commons.',
@@ -172,7 +172,7 @@ const copy = {
     skip: 'İçeriğe geç', homeAria: 'Lumoza, başa dön', navAria: 'Ana gezinme',
     nav: { games: 'Oyunlar', studio: 'Stüdyo', contact: 'İletişim' },
     h1: 'Lumoza Studio',
-    outTitle: 'Yayında', soonTitle: 'Yakında',
+    outTitle: 'Yayında', motionOff: 'Hareketi durdur', motionOn: 'Hareketi başlat', soonTitle: 'Yakında',
     contactText: 'Her e-postayı okuyoruz; ne oynadığını duymak hoşumuza gider.', contactAction: 'Bize yaz',
     photoAlt: 'Akşamüstü Ankara: bir şehir parkında göl kenarında ışıklı pencereler ve bir köşk',
     photoCredit: 'Ankara fotoğrafı: “Ankara by night 2013”, OscarKosy, CC BY-SA 3.0, Wikimedia Commons.',
@@ -310,7 +310,7 @@ const ext = (href, text, t, cls = '', aria = '') =>
   `<a${cls ? ` class="${cls}"` : ''} href="${href}" target="_blank" rel="noopener noreferrer"${aria ? ` aria-label="${esc(aria)}${esc(t.newTab)}"` : ''}>${text}${aria ? '' : `<span class="visually-hidden">${esc(t.newTab)}</span>`}</a>`;
 
 // Hearthwalker's embers: fixed positions and timings so the page is the same on every build.
-const EMBERS = Array.from({ length: 32 }, (_, i) => {
+const EMBERS = Array.from({ length: 22 }, (_, i) => {
   const x = (i * 37 + 11) % 100, size = [5, 7, 9, 6, 11, 8][i % 6], dur = 6 + ((i * 7) % 6), delay = -((i * 1.37) % dur), drift = ((i * 23) % 80) - 40;
   return `<span style="--x:${x}%;--s:${size}px;--t:${dur}s;--d:${delay.toFixed(2)}s;--dx:${drift}px"></span>`;
 }).join('');
@@ -322,7 +322,7 @@ const particles = (n, seed) => Array.from({ length: n }, (_, i) => {
   const x = (k * 37 + 11) % 100, y = (k * 53 + 7) % 90, s = [6, 9, 12, 8, 14, 10][i % 6], t = 7 + ((k * 7) % 7), d = -((k * 1.37) % t), dx = ((k * 23) % 80) - 40, r = (k * 47) % 360;
   return `<span style="--x:${x}%;--y:${y}%;--s:${s}px;--t:${t}s;--d:${d.toFixed(2)}s;--dx:${dx}px;--r:${r}deg"></span>`;
 }).join('');
-const FX = { mihenk: particles(26, 1), trade: particles(22, 3), alvera: particles(30, 5), stove: particles(24, 7), sparkle: particles(22, 11), hero: particles(16, 13), beat: particles(20, 29), ebru: particles(14, 17), lamp: particles(26, 19), cat: particles(30, 23) };
+const FX = { mihenk: particles(16, 1), trade: particles(14, 3), alvera: particles(16, 5), stove: particles(14, 7), sparkle: particles(14, 11), hero: particles(12, 13), beat: particles(14, 29), ebru: particles(10, 17), lamp: particles(16, 19), cat: particles(18, 23) };
 
 // The games hang around the Lumoza card like smaller lamps, each on its own cord; each one leads to its window.
 const HANG = [
@@ -338,23 +338,25 @@ const HANG = [
   { id: 'sparkle', icon: 'sparkle-fleet-icon', x: 95, c: 0.84, s: 0.38, t: 6.9, d: -1.8, keep: true }
 ];
 const hangers = (t) => `<ul class="hangers" aria-label="${esc(t.nav.games)}">
-          ${HANG.map(h => `<li class="hang${h.keep ? ' is-keep' : ''}" style="--x:${h.x}%;--c:${h.c};--s:${h.s};--t:${h.t}s;--d:${h.d}s"><a href="${h.href || `#g-${h.id}`}" aria-label="${esc(h.name || t.games[h.id].name)}"><span class="hang-cord"></span><img src="/assets/games/${h.icon}.webp" alt="" width="512" height="512" decoding="async"></a></li>`).join('\n          ')}
+          ${HANG.map(h => `<li class="hang${h.keep ? ' is-keep' : ''}" style="--x:${h.x}%;--c:${h.c};--s:${h.s};--t:${h.t}s;--d:${h.d}s"><a href="${h.href || `#g-${h.id}`}" aria-label="${esc(h.name || t.games[h.id].name)}"><span class="hang-cord"></span><img src="/assets/games/${h.icon}.webp" alt="" width="256" height="256" decoding="async"></a></li>`).join('\n          ')}
         </ul>`;
 
 // Each game is a lit window in the dark room: its own colour, its own light, its real screens.
 const FLIP = new Set(['stove', 'sparkle', 'son', 'mihenk']);
-function exhibit(t, key) {
+function exhibit(t, key, first = false) {
+  // The first window peeks above the fold, so its screens load at once; the rest load as they come near.
+  const load = first ? 'eager' : 'lazy';
   const g = key === 'alvera' ? t.web : t.games[key];
   const screens = g.shots || g.wide;
-  const phone = (src, i) => `<img class="frame" data-shot src="${src}" alt="${esc(g.alts[i])}" width="540" height="1169" loading="lazy" decoding="async">`;
-  const land = (src, i, cls = '') => `<img class="frame-land${cls}" data-shot src="${src}" alt="${esc(g.alts[i])}" width="960" height="444" loading="lazy" decoding="async">`;
+  const phone = (src, i) => `<img class="frame" data-shot src="${src}" alt="${esc(g.alts[i])}" width="540" height="1169" loading="${load}" decoding="async">`;
+  const land = (src, i, cls = '') => `<img class="frame-land${cls}" data-shot src="${src}" alt="${esc(g.alts[i])}" width="960" height="444" loading="${load}" decoding="async">`;
   let media;
   if (key === 'alvera') {
     media = `<div class="media media-web"><img class="frame-web" src="${g.pics[0].src}" alt="${esc(g.pics[0].alt)}" width="1000" height="625" loading="lazy" decoding="async"><img class="frame" src="${g.pics[1].src}" alt="${esc(g.pics[1].alt)}" width="390" height="844" loading="lazy" decoding="async"></div>`;
   } else if (g.wide) {
     media = `<div class="media media-land">${land(g.wide[0], 0, ' is-big')}${land(g.wide[1], 1)}${land(g.wide[2], 2)}</div>`;
   } else if (g.video) {
-    media = `<div class="media media-phone">${phone(g.shots[0], 0)}<video class="frame" src="${g.video.src}" poster="${g.video.poster}" width="540" height="960" muted loop playsinline autoplay preload="metadata" aria-label="${esc(g.video.alt)}"></video>${phone(g.shots[1], 1)}</div>`;
+    media = `<div class="media media-phone">${phone(g.shots[0], 0)}<video class="frame" src="${g.video.src}" poster="${g.video.poster}" width="540" height="960" muted loop playsinline data-autoplay preload="none" aria-label="${esc(g.video.alt)}"></video>${phone(g.shots[1], 1)}</div>`;
   } else {
     media = `<div class="media media-phone">${phone(g.shots[0], 0)}${phone(g.shots[1], 1)}${phone(g.shots[2], 2)}</div>`;
   }
@@ -436,10 +438,11 @@ function render(t) {
     <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
-    <link rel="stylesheet" href="/assets/vendor/lenis.css">
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap"></noscript>
     <link rel="stylesheet" href="/styles.css">
-${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');if(l==='tr'||(!l&&/^tr/i.test(navigator.language))){location.replace('/tr/'+location.hash)}}catch(e){}</script>\n` : ''}    <script type="application/ld+json">${jsonld}</script>
+${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');if(l==='tr'||(!l&&/^tr/i.test(navigator.language))){location.replace('/tr/'+location.hash)}}catch(e){}</script>\n` : ''}    <script>try{if(localStorage.getItem('lumoza-still'))document.documentElement.dataset.still='1'}catch(e){}</script>
+    <script type="application/ld+json">${jsonld}</script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="${UMAMI_ID}" data-domains="lumoza.art,www.lumoza.art"></script>
   </head>
   <body id="top">
@@ -460,7 +463,7 @@ ${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');i
         <div class="fx fx-stove fx-hero" aria-hidden="true">${FX.hero}</div>
         ${hangers(t)}
         <div class="hero-stage" role="img" aria-label="${esc(t.heroStage)}">
-          <div class="badge"><span class="cord"></span><span class="clip"></span><span class="card"><span class="card-slot"></span><svg class="card-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="#B87076"/><path d="M170 116 V334 Q170 374 210 374 H356" fill="none" stroke="#f4ece0" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><path class="card-spark" d="M330 136 C335 200 346 211 410 216 C346 221 335 232 330 296 C325 232 314 221 250 216 C314 211 325 200 330 136 Z" fill="#70B8A9"/></svg><span class="card-name">Lumoza</span><span class="card-line">Ankara · 2026</span><span class="card-games">${['randombeat-icon', 'little-stove-icon', 'lamplighter-icon', 'sparkle-fleet-icon', 'ebru-atelier-icon'].map(i => `<img src="/assets/games/${i}.webp" alt="" width="512" height="512" decoding="async">`).join('')}</span></span></div>
+          <div class="badge"><span class="cord"></span><span class="clip"></span><span class="card"><span class="card-slot"></span><svg class="card-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="256" height="256" rx="115" fill="#B87076"/><path d="M170 116 V334 Q170 374 210 374 H356" fill="none" stroke="#f4ece0" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><path class="card-spark" d="M330 136 C335 200 346 211 410 216 C346 221 335 232 330 296 C325 232 314 221 250 216 C314 211 325 200 330 136 Z" fill="#70B8A9"/></svg><span class="card-name">Lumoza</span><span class="card-line">Ankara · 2026</span><span class="card-games">${['randombeat-icon', 'little-stove-icon', 'lamplighter-icon', 'sparkle-fleet-icon', 'ebru-atelier-icon'].map(i => `<img src="/assets/games/${i}.webp" alt="" width="256" height="256" decoding="async">`).join('')}</span></span></div>
         </div>
         <div class="rail">
           <h1 id="hero-title">${esc(t.h1)}</h1>
@@ -473,7 +476,7 @@ ${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');i
 
       <section class="room" id="games" aria-labelledby="out-title">
         <h2 class="room-title" id="out-title">${esc(t.outTitle)}</h2>
-${['beat', 'stove', 'lamp', 'sparkle', 'ebru', 'son', 'trade', 'mihenk'].map(k => exhibit(t, k)).join('\n')}
+${['beat', 'stove', 'lamp', 'sparkle', 'ebru', 'son', 'trade', 'mihenk'].map((k, i) => exhibit(t, k, i === 0)).join('\n')}
       </section>
 
       <section class="room" aria-labelledby="soon-title">
@@ -485,7 +488,7 @@ ${exhibit(t, 'cat')}
         <h2 class="room-title" id="dev-title">${esc(t.devTitle)}</h2>
         <ul class="oven-list">
           ${t.dev.map(d => `<li class="oven-row">
-            <img src="/assets/games/${d.icon}.webp" alt="" width="${d.id === 'tray' ? 192 : 512}" height="${d.id === 'tray' ? 192 : 512}" loading="lazy" decoding="async">
+            <img src="/assets/games/${d.icon}.webp" alt="" width="${d.id === 'tray' ? 192 : 256}" height="${d.id === 'tray' ? 192 : 256}" loading="lazy" decoding="async">
             <div class="oven-name"><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p></div>
             <p class="oven-genre">${esc(d.genre)}</p>
             <p class="oven-status">${esc(d.pill)}</p>
@@ -511,7 +514,7 @@ ${exhibit(t, 'alvera')}
           ${[['mihenkaynak-icon', 'Mihenk'], ['tradeup-icon', 'TradeUp'], 'count', ['son-ocak-icon', 'Hearthwalker'], ['ebru-atelier-icon', 'Ebru Atelier'], 'logo', ['little-stove-icon', 'Little Stove'], ['sparkle-fleet-icon', 'Sparkle Fleet'], ['lamplighter-icon', 'Lamplighter'], ['randombeat-icon', 'Randombeat'], ['cat-harbor-icon', 'Cat Harbor'], ['street-striker-icon', 'Street Striker']].map(w => w === 'count'
             ? `<li class="wall-count"><strong>8</strong><span>${esc(t.wallOut)}</span></li>`
             : w === 'logo' ? `<li class="wall-logo"><img src="/assets/brand/lumoza-app-icon-720.webp" alt="Lumoza" width="720" height="720" loading="lazy" decoding="async"></li>`
-            : `<li><img src="/assets/games/${w[0]}.webp" alt="${esc(w[1])}" width="512" height="512" loading="lazy" decoding="async"></li>`).join('\n          ')}
+            : `<li><img src="/assets/games/${w[0]}.webp" alt="${esc(w[1])}" width="256" height="256" loading="lazy" decoding="async"></li>`).join('\n          ')}
         </ul>
       </section>
 
@@ -535,14 +538,11 @@ ${exhibit(t, 'alvera')}
         <a href="#contact">${esc(t.nav.contact)}</a>
         <a href="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}">${esc(t.other.label)}</a>
         <a href="#top">${esc(t.top)}</a>
+        <button class="motion-toggle" type="button" data-motion aria-pressed="false" data-on="${esc(t.motionOn)}" data-off="${esc(t.motionOff)}">${esc(t.motionOff)}</button>
       </nav>
       <p class="footer-legal">${esc(t.legal)}</p>
       <p class="footer-credit">${esc(t.photoCredit)}</p>
     </footer>
-    <script defer src="/assets/vendor/gsap.min.js"></script>
-    <script defer src="/assets/vendor/ScrollTrigger.min.js"></script>
-    <script defer src="/assets/vendor/lenis.min.js"></script>
-    <script defer src="/assets/vendor/matter.min.js"></script>
     <script type="module" src="/main.js"></script>
   </body>
 </html>

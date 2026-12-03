@@ -46,25 +46,42 @@ for (const game of document.querySelectorAll('.game[data-screens]')) {
 // still works, unchanged, when a script fails to load or the visitor prefers less motion.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// The one moving picture (Hearthwalker being played) stays on its first frame for visitors who prefer less motion.
-if (calm) for (const v of document.querySelectorAll('video[autoplay]')) { v.removeAttribute('autoplay'); v.pause(); }
-const finePointer = matchMedia('(pointer: fine)').matches;
-
-// Smooth wheel scrolling on desktop (Lenis). Touch scrolling stays native.
-let lenis = null;
-if (!calm && finePointer && window.Lenis) {
-  lenis = new window.Lenis({ anchors: { offset: 0 }, lerp: 0.12, wheelMultiplier: 0.9 });
-  const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
-  requestAnimationFrame(raf);
+// Moving things only move while they are on screen: ambient layers pause off screen, and the gameplay clip
+// is only downloaded and played when its window comes into view and motion is on. A switch in the footer pauses all of it (WCAG 2.2.2).
+const root = document.documentElement;
+const stillNow = () => calm || !!root.dataset.still;
+const videos = [...document.querySelectorAll('video[data-autoplay]')];
+const syncVideo = (v) => { if (!stillNow() && v.closest('.exhibit:not(.is-off)')) v.play().catch(() => {}); else v.pause(); };
+if ('IntersectionObserver' in window) {
+  const watch = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      e.target.classList.toggle('is-off', !e.isIntersecting);
+      for (const v of e.target.querySelectorAll('video')) syncVideo(v);
+    }
+  }, { rootMargin: '200px 0px' });
+  for (const el of document.querySelectorAll('.hero, .exhibit')) watch.observe(el);
+}
+const toggle = document.querySelector('[data-motion]');
+if (toggle) {
+  const paint = () => { const still = !!root.dataset.still; toggle.setAttribute('aria-pressed', String(still)); toggle.textContent = still ? toggle.dataset.on : toggle.dataset.off; };
+  paint();
+  toggle.addEventListener('click', () => {
+    if (root.dataset.still) { delete root.dataset.still; try { localStorage.removeItem('lumoza-still'); } catch (e) {} }
+    else { root.dataset.still = '1'; try { localStorage.setItem('lumoza-still', '1'); } catch (e) {} }
+    paint();
+    videos.forEach(syncVideo);
+    dispatchEvent(new Event('lumoza-motion'));
+  });
 }
 
-// GSAP: the torn game titles where the browser has no CSS scroll timelines
-// (Chrome and Safari 26 do them in CSS; this covers Firefox).
-if (!calm && window.gsap && window.ScrollTrigger) {
-  const { gsap, ScrollTrigger } = window;
-  gsap.registerPlugin(ScrollTrigger);
-  if (lenis) lenis.on('scroll', ScrollTrigger.update);
-  if (!CSS.supports('animation-timeline', 'view()')) {
+
+// GSAP only for browsers without CSS scroll timelines (Firefox today). Chrome and Safari do the torn names
+// and the falling screens in CSS, so they never download it.
+const loadScript = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.append(s); });
+if (!calm && !CSS.supports('animation-timeline', 'view()')) {
+  loadScript('/assets/vendor/gsap.min.js').then(() => loadScript('/assets/vendor/ScrollTrigger.min.js')).then(() => {
+    const { gsap, ScrollTrigger } = window;
+    gsap.registerPlugin(ScrollTrigger);
     for (const game of document.querySelectorAll('.exhibit')) {
       const tl = gsap.timeline({ scrollTrigger: { trigger: game, start: 'top bottom', end: 'bottom top', scrub: true } });
       tl.fromTo(game.querySelector('.tear-a'), { x: '-4vw' }, { x: 0, ease: 'none', duration: 0.45 }, 0)
@@ -76,82 +93,80 @@ if (!calm && window.gsap && window.ScrollTrigger) {
         tl.fromTo(el, { y: fall }, { y: 0, ease: 'none', duration: 0.45 }, 0).to(el, { y: fall * -0.35, ease: 'none', duration: 0.45 }, 0.55);
       });
     }
-  }
+  }).catch(() => {});
 }
 
-// The hanging card is a real pendulum (Matter.js): it swings on its own and can be grabbed and thrown.
+// The hanging card is a small pendulum: it sways on its own and can be grabbed and thrown.
+// A few lines of physics instead of a physics engine, and it only runs while the hero is on screen.
 const stage = document.querySelector('.hero-stage');
 const badge = stage && stage.querySelector('.badge');
-if (!calm && window.Matter && stage && badge) {
-  const { Engine, Bodies, Body, Composite, Constraint, Vector } = window.Matter;
+if (!calm && stage && badge) {
   const card = badge.querySelector('.card');
-  const cordLength = () => badge.querySelector('.cord').offsetHeight + badge.querySelector('.clip').offsetHeight;
   const svgNS = 'http://www.w3.org/2000/svg';
   const line = document.createElementNS(svgNS, 'svg');
   line.setAttribute('class', 'cord-line');
   line.setAttribute('aria-hidden', 'true');
   const path = document.createElementNS(svgNS, 'line');
   line.append(path);
-  let engine, body, grab = null, w, h, anchor, running = false, last = 0;
+  let w, h, cord, ax, theta = 0.12, omega = 0, grab = null, running = false, visible = false, last = 0, t = 0;
 
   const build = () => {
     stage.classList.remove('is-physics');
-    const rect = stage.getBoundingClientRect();
+    card.style.width = ''; card.style.transform = '';
     w = card.offsetWidth; h = card.offsetHeight;
-    const length = cordLength();
-    anchor = { x: rect.width / 2, y: 0 };
-    engine = Engine.create({ gravity: { y: 1 } });
-    body = Bodies.rectangle(anchor.x, length + h / 2, w, h, { frictionAir: 0.012, density: 0.002, chamfer: { radius: 20 } });
-    const rope = Constraint.create({ pointA: anchor, bodyB: body, pointB: { x: 0, y: -h / 2 }, length, stiffness: 0.9, damping: 0.05 });
-    Composite.add(engine.world, [body, rope]);
-    Body.setVelocity(body, { x: 7, y: 0 });
+    cord = badge.querySelector('.cord').offsetHeight + badge.querySelector('.clip').offsetHeight;
+    ax = stage.clientWidth / 2;
     card.style.width = w + 'px';
     stage.classList.add('is-physics');
     if (!line.isConnected) stage.append(line);
   };
-
   const draw = () => {
-    const { x, y } = body.position;
-    card.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${body.angle}rad)`;
-    const top = Vector.add(body.position, Vector.rotate({ x: 0, y: -h / 2 }, body.angle));
-    path.setAttribute('x1', anchor.x); path.setAttribute('y1', anchor.y);
-    path.setAttribute('x2', top.x); path.setAttribute('y2', top.y);
+    const s = Math.sin(theta), c = Math.cos(theta);
+    const tx = ax + cord * s, ty = cord * c;              // where the cord meets the card
+    const cx = tx + (h / 2) * s, cy = ty + (h / 2) * c;    // the card's centre
+    card.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px) rotate(${-theta}rad)`;
+    path.setAttribute('x1', ax); path.setAttribute('y1', 0);
+    path.setAttribute('x2', tx); path.setAttribute('y2', ty);
   };
-
-  const step = (time) => {
+  const step = (now) => {
     if (!running) return;
-    const dt = Math.min(32, time - (last || time)); last = time;
-    Engine.update(engine, dt || 16);
+    const dt = Math.min(0.033, (now - (last || now)) / 1000) || 0.016; last = now; t += dt;
+    if (!grab) {
+      const L = (cord + h / 2) / 160;                      // metres-ish, tuned for a gentle period
+      const breeze = 0.35 * Math.sin(t * 1.1);             // keeps it swaying a little on its own
+      omega += (-(9.8 / L) * Math.sin(theta) - 0.9 * omega + breeze) * dt;
+      theta += omega * dt;
+      if (Math.abs(theta) > 0.9) { theta = Math.sign(theta) * 0.9; omega *= -0.35; }   // a soft stop, so a hard throw never flings it off screen
+    }
     draw();
     requestAnimationFrame(step);
   };
-
-  const local = (e) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  card.addEventListener('pointerdown', (e) => {
-    const p = local(e);
-    grab = Constraint.create({ pointA: p, bodyB: body, pointB: Vector.rotate(Vector.sub(p, body.position), -body.angle), stiffness: 0.2, damping: 0.1, length: 0 });
-    Composite.add(engine.world, grab);
-    card.setPointerCapture(e.pointerId);
-    card.classList.add('is-grabbed');
+  const sync = () => {
+    const go = visible && !document.documentElement.dataset.still;
+    if (go && !running) { running = true; last = 0; requestAnimationFrame(step); } else if (!go) running = false;
+  };
+  const angleAt = (e) => { const r = stage.getBoundingClientRect(); return Math.max(-0.9, Math.min(0.9, Math.atan2(e.clientX - r.left - ax, Math.max(20, e.clientY - r.top)))); };
+  card.addEventListener('pointerdown', (e) => { grab = { a: theta, at: performance.now() }; omega = 0; card.setPointerCapture(e.pointerId); card.classList.add('is-grabbed'); });
+  card.addEventListener('pointermove', (e) => {
+    if (!grab) return;
+    const a = angleAt(e), now = performance.now();
+    omega = (a - grab.a) / Math.max(0.008, (now - grab.at) / 1000);
+    grab = { a, at: now }; theta = a;
+    if (!running) draw();
   });
-  card.addEventListener('pointermove', (e) => { if (grab) grab.pointA = local(e); });
-  const release = () => { if (grab) { Composite.remove(engine.world, grab); grab = null; card.classList.remove('is-grabbed'); } };
+  const release = () => { if (grab) { grab = null; omega = Math.max(-3.5, Math.min(3.5, omega)); card.classList.remove('is-grabbed'); } };
   card.addEventListener('pointerup', release);
   card.addEventListener('pointercancel', release);
 
-  // Measure only once styles and fonts are in, so the card is sized by the stylesheet, not the bare markup.
   const start = () => {
     build();
     if (w > stage.clientWidth * 0.8) { stage.classList.remove('is-physics'); card.style.width = ''; return setTimeout(start, 300); }
     draw();
-    observer.observe(stage);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
   };
-  const observer = new IntersectionObserver(([entry]) => {
-    running = entry.isIntersecting;
-    if (running) { last = 0; requestAnimationFrame(step); }
-  });
+  addEventListener('lumoza-motion', sync);
   const ready = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
   if (document.readyState === 'complete') ready(); else addEventListener('load', ready, { once: true });
   let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (!body) return; card.style.width = ''; build(); draw(); }, 200); });
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (w) { build(); draw(); } }, 200); });
 }
