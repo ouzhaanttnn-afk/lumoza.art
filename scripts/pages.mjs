@@ -489,7 +489,7 @@ ${exhibit(t, 'alvera')}
           <p class="founder"><strong>${esc(t.founder)}</strong><span>${esc(t.founderRole)}</span></p>
         </div>
         <ul class="studio-wall" aria-label="${esc(t.wallLabel)}">
-          ${[['mihenkaynak-icon', 'Mihenk'], ['tradeup-icon', 'TradeUp'], 'count', ['son-ocak-icon', 'Hearthwalker'], ['ebru-atelier-icon', 'Ebru Atelier'], ['little-stove-icon', 'Little Stove'], 'logo', ['sparkle-fleet-icon', 'Sparkle Fleet'], ['lamplighter-icon', 'Lamplighter'], ['randombeat-icon', 'Randombeat']].map(w => w === 'count'
+          ${[['mihenkaynak-icon', 'Mihenk'], ['tradeup-icon', 'TradeUp'], ['son-ocak-icon', 'Hearthwalker'], ['ebru-atelier-icon', 'Ebru Atelier'], ['little-stove-icon', 'Little Stove'], ['sparkle-fleet-icon', 'Sparkle Fleet'], 'logo', 'count', ['lamplighter-icon', 'Lamplighter'], ['randombeat-icon', 'Randombeat']].map(w => w === 'count'
             ? `<li class="wall-count"><strong>8</strong><span>${esc(t.wallOut)}</span></li>`
             : w === 'logo' ? `<li class="wall-logo"><img src="/assets/brand/lumoza-app-icon-720.webp" alt="Lumoza" width="720" height="720" loading="lazy" decoding="async"></li>`
             : `<li><img src="/assets/games/${w[0]}.webp" alt="${esc(w[1])}" width="256" height="256" loading="lazy" decoding="async"></li>`).join('\n          ')}
