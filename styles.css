@@ -100,12 +100,11 @@ button{font:inherit;color:inherit}
 .rail h1{font-family:var(--display-face);font-size:var(--title);font-weight:600;letter-spacing:-.035em;line-height:.92}
 .rail-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
 .rail-actions .button{order:-1}
-.news span{white-space:nowrap}
-.news{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.3rem 1rem .3rem .35rem;border-radius:999px;background:var(--surface);font-size:var(--small);transition:background .2s,color .2s}
-.news img{width:28px;height:28px;border-radius:22.5%}
-.news strong{font-weight:600;color:var(--terra-t)}
-.news:hover,.news:hover strong{background:var(--sulfur);color:var(--on)}
-.news:focus-visible{border-radius:999px}
+.popular{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25rem;min-height:44px;padding:.25rem .35rem .25rem 1rem;border-radius:999px;background:var(--surface);font-size:var(--small)}
+.popular strong{font-weight:600;color:var(--terra-t);margin-right:.25rem}
+.popular a{display:inline-flex;align-items:center;gap:.45rem;min-height:36px;padding:0 .7rem 0 .25rem;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.popular img{width:26px;height:26px;border-radius:22.5%}
+.popular a:hover{background:var(--sulfur);color:var(--on)}
 
 /* Rooms: a heading, then the lit windows. */
 .room{padding:var(--gap) var(--m) 0}
@@ -211,14 +210,6 @@ button{font:inherit;color:inherit}
 @keyframes glint{0%,55%,100%{transform:scale(.3) rotate(0);opacity:0}70%{transform:scale(1.2) rotate(45deg);opacity:1}85%{transform:scale(.5) rotate(90deg);opacity:.7}}
 
 
-/* Still in the oven: a line-up, one type size, no boxes. */
-.oven-list{display:flex;flex-direction:column}
-.oven-row{display:grid;grid-template-columns:72px minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--m);align-items:center;padding:20px 0}
-.oven-row img{width:72px;height:72px;border-radius:22.5%;transition:transform .3s}
-.oven-row:hover img{transform:rotate(-5deg) scale(1.06)}
-.oven-name h3,.oven-genre,.oven-status{font-size:var(--h3);font-weight:500;letter-spacing:-.02em;line-height:1.2}
-.oven-name p{margin-top:.3rem;max-width:56ch;color:var(--muted)}
-.oven-status{text-align:right;color:var(--teal-t)}
 
 /* Studio: who we are on the left, the games so far as a wall of icons on the right. */
 .studio{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--m);align-items:center;padding:var(--gap) var(--m) 0}
@@ -229,7 +220,7 @@ button{font:inherit;color:inherit}
 .principles p{margin-top:.15rem}
 .founder{display:flex;flex-direction:column;line-height:1.4}
 .founder span{color:var(--muted);font-size:var(--small)}
-.studio-wall{grid-column:8/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);padding:clamp(20px,2.6vw,40px);border-radius:28px;background:var(--surface)}
+.studio-wall{grid-column:8/13;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);padding:clamp(20px,2.6vw,40px);border-radius:28px;background:var(--surface)}
 .studio-wall li{aspect-ratio:1;display:grid;place-items:center}
 .studio-wall img{width:100%;height:100%;object-fit:cover;border-radius:22.5%;transition:transform .3s}
 .studio-wall li:hover img{transform:rotate(-4deg) scale(1.05)}
@@ -283,7 +274,7 @@ button{font:inherit;color:inherit}
   .tear-a{animation:part-a linear both;animation-timeline:--t;animation-range:cover 0% cover 100%}
   .tear-b{animation:part-b linear both;animation-timeline:--t;animation-range:cover 0% cover 100%}
   .media>*{animation:fall linear both;animation-timeline:--t;animation-range:cover 0% cover 100%}
-  .room-title,.window .media,.window .info,.oven-row,.studio-copy>*,.studio-wall li,.visit-card{animation:rise linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
+  .room-title,.window .media,.window .info,.studio-copy>*,.studio-wall li,.visit-card{animation:rise linear forwards;animation-timeline:view();animation-range:entry 0% entry 40%}
   .window .info{animation-range:entry 10% entry 50%}
 }
 
@@ -306,9 +297,11 @@ button{font:inherit;color:inherit}
   .hang:not(.is-keep){display:none}
   .hang{--size:calc(var(--card-w)*.3)}
   .hang:nth-child(1){left:11%}
-  .hang:nth-child(10){left:89%}
+  .hang:nth-child(9){left:89%}
   .rail h1{font-size:clamp(2.5rem,13vw,3.5rem)}
   .bar-nav a[href="#studio"]{display:none}
+  .popular a span{display:none}
+  .popular a{padding:0 .25rem}
   .bar-nav a{padding-inline:.6rem}
   .bar-nav{padding:.3rem .4rem}
   .card{border-radius:20px;padding:10px 10px 12px}
@@ -325,10 +318,6 @@ button{font:inherit;color:inherit}
   .media>:nth-child(3){--fall:-9svh}
   .frame-land{border-radius:10px}
   .media-land{gap:8px}
-  .oven-row{grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:start}
-  .oven-row img{width:56px;height:56px;grid-row:span 3}
-  .oven-name h3{font-size:1.375rem}
-  .oven-genre,.oven-status{grid-column:2;font-size:1rem;text-align:left}
   .contact{min-height:0;display:flex;flex-direction:column}
   .contact-photo{position:static;height:60svh;min-height:320px}
   .visit-card{position:relative;top:auto;right:auto;width:auto;margin:-80px 16px 0}

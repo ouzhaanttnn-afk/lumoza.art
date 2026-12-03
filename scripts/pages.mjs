@@ -39,7 +39,7 @@ const copy = {
     lead: 'A tiny studio in Ankara. We make phone games you can sink into: a goldsmith’s counter, a secondhand market, a hearth that walks.',
     headline: [['Lumoza', ''], ['icon', 'mihenkaynak-icon'], ['makes', ''], ['little', 'rose'], ['icon', 'tradeup-icon'], ['worlds.', 'teal']],
     marquee: 'Our games',
-    news: { tag: 'New', text: 'Randombeat is out' },
+    popular: 'Popular',
     seeGames: 'See the games', newTab: ' (opens in a new tab)',
     heroArt: 'The MİHENKAYNAK loading screen with the gold logo on a purple jeweller’s counter.',
     gamesTitle: 'Our games',
@@ -141,12 +141,6 @@ const copy = {
       ]
     },
     next: 'Next screens', nextAria: 'Show the next screens',
-    devTitle: 'Still in the oven',
-    dev: [
-      { id: 'bim', icon: 'bimquest-icon', name: 'BIMQUEST', pill: 'In TestFlight', genre: 'Educational game', text: 'Learn Revit by playing: seven chapters, a live 2D plan and a 3D model you build yourself.' },
-      { id: 'street', icon: 'street-striker-icon', name: 'Street Striker: Zero to Legend', pill: 'Coming soon', genre: 'Arcade RPG', text: 'Street fights with RPG progression: gear up, train and pick roguelite skills between fights.' },
-      { id: 'tray', icon: 'trayful-icon', name: 'Trayful Café', pill: 'In development', genre: 'Physics puzzle', text: 'One tray, one clamp, 24 café puzzles. Balance every order and get each delivery there in one piece.' }
-    ],
     studioTitle: 'Hi, we’re Lumoza.',
     studioLead: 'A tiny studio in Ankara. We make the kind of small games we’d happily play on the bus home.',
     principles: [
@@ -160,7 +154,7 @@ const copy = {
     city: 'Ankara, Türkiye', top: 'Back to top',
     footerPlaces: 'Write to us', footerGames: 'Games', footerSite: 'Site',
     footerLinks: { mihenk: 'MİHENKAYNAK on the App Store', trade: 'TradeUp on the App Store', son: 'Hearthwalker on the App Store' },
-    legal: '© 2026 Lumoza Studio. Revit is a trademark of Autodesk, Inc. BIMQUEST is an independent project.'
+    legal: '© 2026 Lumoza Studio.'
   },
   tr: {
     lang: 'tr', path: '/tr/', other: { href: '/', label: 'English', lang: 'en', aria: 'View this site in English' },
@@ -180,7 +174,7 @@ const copy = {
     lead: 'Ankara’da küçük bir stüdyoyuz. İçinde kaybolacağın telefon oyunları yapıyoruz: bir kuyumcu tezgâhı, bir ikinci el pazarı, yürüyen bir ocak.',
     headline: [['Lumoza', ''], ['icon', 'mihenkaynak-icon'], ['küçük', 'rose'], ['icon', 'tradeup-icon'], ['dünyalar', 'teal'], ['kurar.', '']],
     marquee: 'Oyunlarımız',
-    news: { tag: 'Yeni', text: 'Randombeat çıktı' },
+    popular: 'Popüler',
     seeGames: 'Oyunlara bak', newTab: ' (yeni sekmede açılır)',
     heroArt: 'Mor bir kuyumcu tezgâhında altın logolu MİHENKAYNAK açılış ekranı.',
     gamesTitle: 'Oyunlarımız',
@@ -282,12 +276,6 @@ const copy = {
       ]
     },
     next: 'Sonraki ekranlar', nextAria: 'Sonraki ekranları göster',
-    devTitle: 'Fırında pişenler',
-    dev: [
-      { id: 'bim', icon: 'bimquest-icon', name: 'BIMQUEST', pill: 'TestFlight’ta', genre: 'Eğitici oyun', text: 'Revit’i oynayarak öğren: yedi bölüm, canlı bir 2B plan ve kendi kuracağın bir 3B model.' },
-      { id: 'street', icon: 'street-striker-icon', name: 'Street Striker: Zero to Legend', pill: 'Yakında', genre: 'Arcade RPG', text: 'RPG ilerlemeli sokak dövüşleri: donan, antrenman yap, dövüşler arasında roguelite yetenekler seç.' },
-      { id: 'tray', icon: 'trayful-icon', name: 'Trayful Café', pill: 'Geliştiriliyor', genre: 'Fizik bulmacası', text: 'Tek tepsi, tek kıskaç, 24 kafe bulmacası. Siparişi dengele, her teslimatı tek parça ulaştır.' }
-    ],
     studioTitle: 'Merhaba, biz Lumoza.',
     studioLead: 'Ankara’da küçük bir stüdyoyuz. Eve dönerken otobüste seve seve oynayacağımız küçük oyunlar yapıyoruz.',
     principles: [
@@ -301,7 +289,7 @@ const copy = {
     city: 'Ankara, Türkiye', top: 'Başa dön',
     footerPlaces: 'Bize yazın', footerGames: 'Oyunlar', footerSite: 'Site',
     footerLinks: { mihenk: 'MİHENKAYNAK, App Store’da', trade: 'TradeUp, App Store’da', son: 'Hearthwalker, App Store’da' },
-    legal: '© 2026 Lumoza Studio. Revit, Autodesk, Inc.’in ticari markasıdır. BIMQUEST bağımsız bir projedir.'
+    legal: '© 2026 Lumoza Studio.'
   }
 };
 
@@ -332,9 +320,8 @@ const HANG = [
   { id: 'cat', icon: 'cat-harbor-icon', x: 29, c: 0.62, s: 0.4, t: 5.4, d: -4.1 },
   { id: 'ebru', icon: 'ebru-atelier-icon', x: 37, c: 0.3, s: 0.36, t: 5.7, d: -0.9 },
   { id: 'beat', icon: 'randombeat-icon', x: 63, c: 0.5, s: 0.38, t: 5.1, d: -2.4 },
-  { id: 'stove', icon: 'little-stove-icon', x: 71, c: 0.16, s: 0.4, t: 5.8, d: -0.4 },
-  { id: 'lamp', icon: 'lamplighter-icon', x: 79, c: 0.7, s: 0.38, t: 6.1, d: -2.7 },
-  { id: 'street', icon: 'street-striker-icon', x: 87, c: 0.34, s: 0.34, t: 4.9, d: -3.6, href: '#dev-title', name: 'Street Striker: Zero to Legend' },
+  { id: 'stove', icon: 'little-stove-icon', x: 73, c: 0.16, s: 0.4, t: 5.8, d: -0.4 },
+  { id: 'lamp', icon: 'lamplighter-icon', x: 83, c: 0.7, s: 0.38, t: 6.1, d: -2.7 },
   { id: 'sparkle', icon: 'sparkle-fleet-icon', x: 95, c: 0.84, s: 0.38, t: 6.9, d: -1.8, keep: true }
 ];
 const hangers = (t) => `<ul class="hangers" aria-label="${esc(t.nav.games)}">
@@ -468,7 +455,7 @@ ${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');i
         <div class="rail">
           <h1 id="hero-title">${esc(t.h1)}</h1>
           <div class="rail-actions">
-            <a class="news" href="#games"><img src="/assets/games/randombeat-icon.webp" alt="" width="28" height="28" decoding="async"><span><strong>${esc(t.news.tag)}:</strong> ${esc(t.news.text)}</span></a>
+            <p class="popular"><strong>${esc(t.popular)}</strong>${[['mihenk', 'mihenkaynak-icon', 'Mihenk'], ['trade', 'tradeup-icon', 'TradeUp'], ['son', 'son-ocak-icon', 'Hearthwalker']].map(([id, icon, name]) => `<a href="#g-${id}" aria-label="${esc(name)}"><img src="/assets/games/${icon}.webp" alt="" width="26" height="26" decoding="async"><span>${esc(name)}</span></a>`).join('')}</p>
             <a class="button" href="#games">${esc(t.seeGames)}</a>
           </div>
         </div>
@@ -492,18 +479,6 @@ ${exhibit(t, 'alvera')}
         </section>
       </div>
 
-      <section class="room oven" aria-labelledby="dev-title">
-        <h2 class="room-title" id="dev-title">${esc(t.devTitle)}</h2>
-        <ul class="oven-list">
-          ${t.dev.map(d => `<li class="oven-row">
-            <img src="/assets/games/${d.icon}.webp" alt="" width="${d.id === 'tray' ? 192 : 256}" height="${d.id === 'tray' ? 192 : 256}" loading="lazy" decoding="async">
-            <div class="oven-name"><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p></div>
-            <p class="oven-genre">${esc(d.genre)}</p>
-            <p class="oven-status">${esc(d.pill)}</p>
-          </li>`).join('\n          ')}
-        </ul>
-      </section>
-
       <section class="studio" id="studio" aria-labelledby="studio-title">
         <div class="studio-copy">
           <h2 id="studio-title">${esc(t.studioTitle)}</h2>
@@ -514,7 +489,7 @@ ${exhibit(t, 'alvera')}
           <p class="founder"><strong>${esc(t.founder)}</strong><span>${esc(t.founderRole)}</span></p>
         </div>
         <ul class="studio-wall" aria-label="${esc(t.wallLabel)}">
-          ${[['mihenkaynak-icon', 'Mihenk'], ['tradeup-icon', 'TradeUp'], 'count', ['son-ocak-icon', 'Hearthwalker'], ['ebru-atelier-icon', 'Ebru Atelier'], 'logo', ['little-stove-icon', 'Little Stove'], ['sparkle-fleet-icon', 'Sparkle Fleet'], ['lamplighter-icon', 'Lamplighter'], ['randombeat-icon', 'Randombeat'], ['cat-harbor-icon', 'Cat Harbor'], ['street-striker-icon', 'Street Striker']].map(w => w === 'count'
+          ${[['mihenkaynak-icon', 'Mihenk'], ['tradeup-icon', 'TradeUp'], 'count', ['son-ocak-icon', 'Hearthwalker'], ['ebru-atelier-icon', 'Ebru Atelier'], ['little-stove-icon', 'Little Stove'], 'logo', ['sparkle-fleet-icon', 'Sparkle Fleet'], ['lamplighter-icon', 'Lamplighter'], ['randombeat-icon', 'Randombeat']].map(w => w === 'count'
             ? `<li class="wall-count"><strong>8</strong><span>${esc(t.wallOut)}</span></li>`
             : w === 'logo' ? `<li class="wall-logo"><img src="/assets/brand/lumoza-app-icon-720.webp" alt="Lumoza" width="720" height="720" loading="lazy" decoding="async"></li>`
             : `<li><img src="/assets/games/${w[0]}.webp" alt="${esc(w[1])}" width="256" height="256" loading="lazy" decoding="async"></li>`).join('\n          ')}
