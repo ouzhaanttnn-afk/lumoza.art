@@ -6,7 +6,7 @@ Installed on 2026-11-01 into this repository (`.claude/`), at project scope. The
 
 | System | Source | Commit | Installer used | Location |
 | --- | --- | --- | --- | --- |
-| UI UX Pro Max | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | `3a13158` | `npx ui-ux-pro-max-cli init --ai claude` (CLI 2.15.0) | `.claude/skills/ui-ux-pro-max`, plus its helper skills `design`, `design-system`, `brand`, `banner-design`, `slides`, `ui-styling` |
+| UI UX Pro Max | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | `eceaaca` (updated 2026-12-03 from the repository's `.claude/skills`) | `npx ui-ux-pro-max-cli init --ai claude` (CLI 2.15.0) | `.claude/skills/ui-ux-pro-max`, plus its helper skills `design`, `design-system`, `brand`, `banner-design`, `slides`, `ui-styling` |
 | Taste Skill | https://github.com/Leonxlnx/taste-skill | `12af471` | `npx skills add … --skill design-taste-frontend -a claude-code --copy` | `.claude/skills/design-taste-frontend` |
 | Impeccable | https://github.com/pbakaus/impeccable | `e89e3ad` | `npx impeccable install -y --providers=claude --scope=project --no-hooks` (CLI 4.8.0, engine 0.1.18) | `.claude/skills/impeccable`, `.claude/agents/impeccable-*.md` |
 | Jakub Krehel skills | https://github.com/jakubkrehel/skills | `592aedc` | `npx skills add jakubkrehel/skills -a claude-code -s '*' --copy` | 14 skills: `better-ui`, `better-interface`, `better-colors`, `better-typography`, `better-layout`, `better-accessibility`, `better-writing`, `interface-review`, `build-design`, `break`, `teardown`, `variant`, `state-machine`, `explain-interface` |
