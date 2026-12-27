@@ -12,7 +12,11 @@ const STORE = {
   sparkle: 'https://apps.apple.com/app/sparkle-fleet/id6831298282',
   ebru: 'https://apps.apple.com/app/ebru-atelier-color-puzzle/id6832235956',
   lamp: 'https://apps.apple.com/app/lamplighter-night-street/id6834639531',
-  beat: 'https://apps.apple.com/app/randombeat/id6838036705'
+  beat: 'https://apps.apple.com/app/randombeat/id6838036705',
+  cat: 'https://apps.apple.com/app/cat-harbor-idle-tycoon/id6835577811',
+  blokzen: 'https://apps.apple.com/app/blokzen-solve-relax/id6840602193',
+  mendwick: 'https://apps.apple.com/app/mendwick-lost-found-merge/id6843476298',
+  letrova: 'https://apps.apple.com/app/letrova-word-wheel-trivia/id6850558799'
 };
 const EMAIL = 'alpertosun@lumoza.art';
 
@@ -24,7 +28,7 @@ const copy = {
   en: {
     lang: 'en', path: '/', other: { href: '/tr/', label: 'Türkçe', lang: 'tr', aria: 'Siteyi Türkçe görüntüle' },
     title: 'Lumoza Studio — Little games from Ankara',
-    description: 'Lumoza Studio is a tiny game studio in Ankara, Türkiye. Eight of our games and apps are on the App Store, from Randombeat and Little Stove to Hearthwalker, TradeUp and Mihenk.',
+    description: 'Lumoza Studio is a tiny game studio in Ankara, Türkiye. Twelve of our games and apps are on the App Store, from Letrova, Mendwick and Cat Harbor to Hearthwalker, TradeUp and Mihenk.',
     ogDescription: 'Little phone games from a tiny studio in Ankara, Türkiye.',
     ogAlt: 'Lumoza Studio — little games from Ankara.',
     locale: 'en_US', otherLocale: 'tr_TR',
@@ -44,6 +48,30 @@ const copy = {
     heroArt: 'The MİHENKAYNAK loading screen with the gold logo on a purple jeweller’s counter.',
     gamesTitle: 'Our games',
     games: {
+      letrova: {
+        id: 'letrova', storeName: 'Letrova: Word Wheel Trivia', name: 'Letrova', tear: 'LETROVA', cut: 3, sub: 'Word Wheel Trivia', tagline: 'One letter, one question. Finish the wheel.',
+        status: 'On the App Store since 25 December 2026.',
+        text: 'A quiz and a word game in one: a clue for every letter from A to Z, and the answer starts with that letter. Type it or just say it. Play the daily wheel, 30 levels, or pass one phone around with up to six friends.',
+        tags: ['Trivia', 'Word game', 'iOS'], facts: 'iPhone · Trivia · Eight languages including Turkish · Free, no ads, no account, works offline',
+        store: 'View on the App Store', href: STORE.letrova, shots: shots('letrova', 6),
+        alts: ['The home screen with the letter wheel, daily letters and the journey', 'Typing an answer that starts with I, with a lizard clue', 'Two players taking turns on one phone', 'Playing against Sage, the wise owl', 'The day’s letter wheel finished with 13 of 15 correct', 'The journey map with levels and stars']
+      },
+      mendwick: {
+        id: 'mendwick', storeName: 'Mendwick: Lost & Found Merge', name: 'Mendwick', tear: 'MENDWICK', cut: 4, sub: 'Lost & Found Merge', tagline: 'Open the lost and found again.',
+        status: 'On the App Store since 23 December 2026.',
+        text: 'Only three trains a day stop at Mendwick now, and the lost and found is full of forgotten things. Merge buttons into dice and dice into spinning tops, hand each item back to its owner and hear their story.',
+        tags: ['Merge', 'Cozy', 'iOS'], facts: 'iPhone · Merge puzzle · Eleven languages including Turkish · Free, no purchases, works offline',
+        store: 'View on the App Store', href: STORE.mendwick, shots: shots('mendwick', 6),
+        alts: ['The merge board in the lost and found office at sunset', 'Mendwick station at dusk, ready to open the office', 'An owner thanks you for a lost watch', 'Fixing up the waiting room with benches and a stove', 'The notebook of owners and secrets', 'Night Shift: just merging while the trains go by']
+      },
+      blokzen: {
+        id: 'blokzen', storeName: 'Blokzen: Solve & Relax', name: 'Blokzen', tear: 'BLOKZEN', cut: 4, sub: 'Solve & Relax', tagline: 'No timer. Just the next clear.',
+        status: 'On the App Store since 2 December 2026.',
+        text: 'A calm block puzzle on an 8×8 board. Fill rows and columns and watch them clear, with no clock and no rush. Now and then the whole board drifts into a new theme, and you only find them by playing.',
+        tags: ['Puzzle', 'Relaxing', 'iOS'], facts: 'iPhone · Block puzzle · English · Free, ads only between games, works offline',
+        store: 'View on the App Store', href: STORE.blokzen, shots: shots('blokzen', 6),
+        alts: ['A golden theme with a super clear and a combo', 'A pink theme with a perfect clear', 'A row of red blocks about to clear for triple points', 'The game showing where to clear the whole board', 'Discovering a new theme while playing', 'Endless Zen mode under the northern lights']
+      },
       mihenk: {
         id: 'mihenk', storeName: 'Mihenk: Jeweler Simulator', name: 'Mihenk', tear: 'MİHENK', sub: 'Jeweler Simulator', tagline: 'Weigh the gold. Read the customer.',
         status: 'On the App Store since 14 September 2026.',
@@ -103,19 +131,19 @@ const copy = {
         alts: ['Cleaning the bow deck of a small ferry, 21 percent done', 'The passenger saloon with rows of wooden benches', 'Pressure-washing the night ferry’s restaurant', 'The car deck with vans and a yellow floor machine', 'The pool deck of the cruise ship', 'The theatre with rows of red seats']
       },
       ebru: {
-        id: 'ebru', storeName: 'Ebru Atelier: Color Puzzle', name: 'Ebru Atelier', sub: 'Color Puzzle', tagline: 'Sort the colors. Reveal the marbling.',
+        id: 'ebru', storeName: 'Ebru: Ball Sort Color Puzzle', name: 'Ebru Atelier', sub: 'Color Puzzle', tagline: 'Sort the colors. Reveal the marbling.',
         status: 'On the App Store since 9 November 2026.',
-        text: 'A color sort puzzle with a Turkish twist: mix two colors in the bowl to make a new one, and finish each chapter to reveal a real ebru marbling painting. 500 levels in 26 chapters, and a new marbling every day.',
+        text: 'A color sort puzzle with a Turkish twist: mix two colors in the bowl to make a new one, and finish each chapter to reveal a real ebru marbling painting. 670 levels in 35 chapters, and a new marbling every day.',
         tags: ['Puzzle', 'Relaxing', 'iOS'], facts: 'iPhone · Puzzle · English and Turkish · Free, ads can be removed',
         store: 'View on the App Store', href: STORE.ebru, shots: shots('ebru', 7),
         alts: ['A finished level with three stars and a marbling painting', 'Mixing red and blue in the bowl to make purple', 'A chapter artwork revealed in the Ebru Gallery', 'The marbling collection, one painting per chapter', 'A harder level with hidden drops', 'The daily challenge with this week’s streak', 'The atelier shop with drop patterns']
       },
       cat: {
-        id: 'cat', name: 'Cat Harbor', tear: 'CAT HARBOR', cut: 4, sub: 'Idle Tycoon', tagline: 'Hire the harbour cats. Bring Istanbul to life.',
-        status: 'Coming soon to the App Store.',
+        id: 'cat', storeName: 'Cat Harbor: Idle Tycoon', name: 'Cat Harbor', tear: 'CAT HARBOR', cut: 4, sub: 'Idle Tycoon', tagline: 'Hire the harbour cats. Bring Istanbul to life.',
+        status: 'On the App Store since 3 December 2026.',
         text: 'You are the hardest-working cat in Istanbul. Grab anchovies from the fishing boats, stock your stall, hire helper cats and bring five districts to life, from Karaköy to the Grand Bazaar.',
         tags: ['Idle', 'Cozy', 'iOS'], facts: 'iPhone · Idle tycoon · Eight languages including Turkish · Free, with ads and optional purchases',
-        launch: 'Tell me at launch', launchSubject: 'Cat Harbor launch',
+        store: 'View on the App Store', href: STORE.cat,
         shots: wide(['cat-1-{lang}', 'cat-2-{lang}', 'cat-3-{lang}', 'cat-4-{lang}', 'cat-5-{lang}', 'cat-6-{lang}'], 'en'),
         alts: ['Helper cats at the stalls on the snowy Karaköy quay', 'The Kadıköy market with simit and Turkish coffee', 'The colourful streets of Balat with pomegranate juice and flowers', 'The pier on the Princes’ Islands with roasted corn and ice cream', 'The Grand Bazaar with Turkish delight and mosaic lamps', 'The cat album with 22 cats and 20 outfits']
       },
@@ -159,7 +187,7 @@ const copy = {
   tr: {
     lang: 'tr', path: '/tr/', other: { href: '/', label: 'English', lang: 'en', aria: 'View this site in English' },
     title: 'Lumoza Studio — Ankara’dan küçük oyunlar',
-    description: 'Lumoza Studio, Ankara’da küçük bir oyun stüdyosu. Sekiz oyunumuz ve uygulamamız App Store’da: Randombeat ve Little Stove’dan Hearthwalker, TradeUp ve Mihenk’e.',
+    description: 'Lumoza Studio, Ankara’da küçük bir oyun stüdyosu. On iki oyunumuz ve uygulamamız App Store’da: Letrova, Mendwick ve Kedi Limanı’ndan Hearthwalker, TradeUp ve Mihenk’e.',
     ogDescription: 'Ankara’daki küçük bir stüdyodan telefon oyunları.',
     ogAlt: 'Lumoza Studio — Ankara’dan küçük oyunlar.',
     locale: 'tr_TR', otherLocale: 'en_US',
@@ -179,6 +207,30 @@ const copy = {
     heroArt: 'Mor bir kuyumcu tezgâhında altın logolu MİHENKAYNAK açılış ekranı.',
     gamesTitle: 'Oyunlarımız',
     games: {
+      letrova: {
+        id: 'letrova', storeName: 'Letrova: Word Wheel Trivia', name: 'Letrova', tear: 'LETROVA', cut: 3, sub: 'Letter Wheel Quiz', tagline: 'Her harfe bir soru. Çarkı bitir.',
+        status: '25 Aralık 2026’dan beri App Store’da.',
+        text: 'Bilgi yarışması ve kelime oyunu bir arada: A’dan Z’ye her harf için bir ipucu, cevap da o harfle başlıyor. Yaz ya da sesli söyle. Günlük çarkı çöz, 30 seviyeyi geç ya da telefonu altı kişiye kadar elden ele dolaştır.',
+        tags: ['Bilgi yarışması', 'Kelime oyunu', 'iOS'], facts: 'iPhone · Bilgi yarışması · Türkçe dahil sekiz dil · Ücretsiz, reklamsız, hesap gerekmez, internetsiz oynanır',
+        store: 'App Store’da görüntüle', href: STORE.letrova, shots: shots('letrova', 6),
+        alts: ['Harf çarkı, günlük harfler ve yolculukla ana ekran', 'Kertenkele ipucuyla I harfiyle başlayan bir cevap yazmak', 'Tek telefonda sırayla oynayan iki oyuncu', 'Bilge baykuş Sage’e karşı oynamak', '15 sorunun 13’ü doğru bitirilen günün çarkı', 'Seviyeler ve yıldızlarla yolculuk haritası']
+      },
+      mendwick: {
+        id: 'mendwick', storeName: 'Mendwick: Lost & Found Merge', name: 'Mendwick', tear: 'MENDWICK', cut: 4, sub: 'Lost & Found Merge', tagline: 'Kayıp eşya bürosunu yeniden aç.',
+        status: '23 Aralık 2026’dan beri App Store’da.',
+        text: 'Mendwick istasyonunda artık günde yalnızca üç tren duruyor; kayıp eşya bürosu unutulmuş eşyalarla dolu. Düğmeleri zara, zarları topaca dönüştür, her eşyayı sahibine ver ve hikâyesini dinle.',
+        tags: ['Birleştirme', 'Sıcacık', 'iOS'], facts: 'iPhone · Birleştirme bulmacası · Türkçe dahil on bir dil · Ücretsiz, satın alma yok, internetsiz oynanır',
+        store: 'App Store’da görüntüle', href: STORE.mendwick, shots: shots('mendwick', 6),
+        alts: ['Gün batımında kayıp eşya bürosundaki birleştirme tahtası', 'Alacakaranlıkta büroyu açmaya hazır Mendwick istasyonu', 'Kayıp saatine kavuşan bir sahibin teşekkürü', 'Banklar ve sobayla bekleme salonunu onarmak', 'Sahipler ve sırlarla dolu defter', 'Gece Vardiyası: trenler geçerken sadece birleştirmek']
+      },
+      blokzen: {
+        id: 'blokzen', storeName: 'Blokzen: Solve & Relax', name: 'Blokzen', tear: 'BLOKZEN', cut: 4, sub: 'Solve & Relax', tagline: 'Süre yok. Sadece bir sonraki temizlik.',
+        status: '2 Aralık 2026’dan beri App Store’da.',
+        text: '8×8’lik tahtada sakin bir blok bulmacası. Satırları ve sütunları doldur, temizlenmelerini izle; saat yok, acele yok. Arada bir bütün tahta yeni bir temaya geçiyor, onları da ancak oynayarak buluyorsun.',
+        tags: ['Bulmaca', 'Rahatlatıcı', 'iOS'], facts: 'iPhone · Blok bulmacası · İngilizce · Ücretsiz, reklam yalnızca oyunlar arasında, internetsiz oynanır',
+        store: 'App Store’da görüntüle', href: STORE.blokzen, shots: shots('blokzen', 6),
+        alts: ['Süper temizlik ve kombo ile altın bir tema', 'Mükemmel temizlikle pembe bir tema', 'Üç kat puan için temizlenmek üzere kırmızı bir sıra', 'Bütün tahtayı nereden temizleyeceğini gösteren oyun', 'Oynarken yeni bir tema keşfetmek', 'Kuzey ışıkları altında sonsuz Zen modu']
+      },
       mihenk: {
         id: 'mihenk', storeName: 'Mihenk: Jeweler Simulator', name: 'Mihenk', tear: 'MİHENK', sub: 'Jeweler Simulator', tagline: 'Altını tart. Müşteriyi oku.',
         status: '14 Eylül 2026’dan beri App Store’da.',
@@ -238,19 +290,19 @@ const copy = {
         alts: ['Küçük bir vapurun baş güvertesini temizlemek, yüzde 21 bitti', 'Sıra sıra ahşap banklarıyla yolcu salonu', 'Gece vapurunun restoranını basınçlı suyla yıkamak', 'Minibüsler ve sarı zemin makinesiyle araba güvertesi', 'Yolcu gemisinin havuz güvertesi', 'Sıra sıra kırmızı koltuklarıyla tiyatro']
       },
       ebru: {
-        id: 'ebru', storeName: 'Ebru Atelier: Color Puzzle', name: 'Ebru Atelier', sub: 'Color Puzzle', tagline: 'Renkleri ayır, ebruyu ortaya çıkar.',
+        id: 'ebru', storeName: 'Ebru: Ball Sort Color Puzzle', name: 'Ebru Atelier', sub: 'Color Puzzle', tagline: 'Renkleri ayır, ebruyu ortaya çıkar.',
         status: '9 Kasım 2026’dan beri App Store’da.',
-        text: 'Türk ebru sanatıyla buluşan bir renk ayırma bulmacası: kasede iki rengi karıştırıp yenisini yap, her bölümün sonunda gerçek bir ebru tablosu ortaya çıksın. 26 bölümde 500 seviye ve her gün yeni bir ebru.',
+        text: 'Türk ebru sanatıyla buluşan bir renk ayırma bulmacası: kasede iki rengi karıştırıp yenisini yap, her bölümün sonunda gerçek bir ebru tablosu ortaya çıksın. 35 bölümde 670 seviye ve her gün yeni bir ebru.',
         tags: ['Bulmaca', 'Rahatlatıcı', 'iOS'], facts: 'iPhone · Bulmaca · Türkçe ve İngilizce · Ücretsiz, reklamlar kaldırılabilir',
         store: 'App Store’da görüntüle', href: STORE.ebru, shots: shots('ebru', 7),
         alts: ['Üç yıldızla biten bir seviye ve bir ebru tablosu', 'Kasede kırmızıyla maviyi karıştırıp mor yapmak', 'Ebru Galerisi’nde ortaya çıkan bir bölüm tablosu', 'Her bölüme bir tablo düşen ebru koleksiyonu', 'Gizli damlalarla daha zor bir seviye', 'Bu haftanın serisiyle günlük meydan okuma', 'Damla desenleriyle atölye dükkânı']
       },
       cat: {
-        id: 'cat', name: 'Kedi Limanı', tear: 'KEDİ LİMANI', cut: 5, sub: 'İstanbul', subLang: 'tr', tagline: 'Kedileri işe al, İstanbul’u canlandır.',
-        status: 'Yakında App Store’da.',
+        id: 'cat', storeName: 'Cat Harbor: Idle Tycoon', name: 'Kedi Limanı', tear: 'KEDİ LİMANI', cut: 5, sub: 'İstanbul', subLang: 'tr', tagline: 'Kedileri işe al, İstanbul’u canlandır.',
+        status: '3 Aralık 2026’dan beri App Store’da.',
         text: 'İstanbul’un en çalışkan kedisisin. Balıkçı teknelerinden hamsileri topla, tezgâhını doldur, yardımcı kedileri işe al ve Karaköy’den Kapalıçarşı’ya beş semti canlandır.',
         tags: ['Idle', 'Sıcacık', 'iOS'], facts: 'iPhone · Idle tycoon · Türkçe dahil sekiz dil · Ücretsiz, reklam ve isteğe bağlı satın almalarla',
-        launch: 'Çıkınca haber ver', launchSubject: 'Kedi Limanı çıkış haberi',
+        store: 'App Store’da görüntüle', href: STORE.cat,
         shots: wide(['cat-1-{lang}', 'cat-2-{lang}', 'cat-3-{lang}', 'cat-4-{lang}', 'cat-5-{lang}', 'cat-6-{lang}'], 'tr'),
         alts: ['Karlı Karaköy rıhtımında tezgâhlarda yardımcı kediler', 'Simit ve Türk kahvesiyle Kadıköy çarşısı', 'Nar suyu ve çiçeklerle Balat’ın renkli sokakları', 'Közde mısır ve dondurmayla Adalar iskelesi', 'Lokum ve mozaik lambalarla Kapalıçarşı', '22 kedi ve 20 kıyafetle kedi albümü']
       },
@@ -310,7 +362,7 @@ const particles = (n, seed) => Array.from({ length: n }, (_, i) => {
   const x = (k * 37 + 11) % 100, y = (k * 53 + 7) % 90, s = [6, 9, 12, 8, 14, 10][i % 6], t = 7 + ((k * 7) % 7), d = -((k * 1.37) % t), dx = ((k * 23) % 80) - 40, r = (k * 47) % 360;
   return `<span style="--x:${x}%;--y:${y}%;--s:${s}px;--t:${t}s;--d:${d.toFixed(2)}s;--dx:${dx}px;--r:${r}deg"></span>`;
 }).join('');
-const FX = { mihenk: particles(16, 1), trade: particles(14, 3), alvera: particles(16, 5), stove: particles(14, 7), sparkle: particles(14, 11), hero: particles(12, 13), beat: particles(14, 29), ebru: particles(10, 17), lamp: particles(16, 19), cat: particles(18, 23) };
+const FX = { mihenk: particles(16, 1), trade: particles(14, 3), alvera: particles(16, 5), stove: particles(14, 7), sparkle: particles(14, 11), hero: particles(12, 13), beat: particles(14, 29), ebru: particles(10, 17), lamp: particles(16, 19), cat: particles(18, 23), letrova: particles(12, 31), mendwick: particles(10, 37), blokzen: particles(14, 41) };
 
 // The games hang around the Lumoza card like smaller lamps, each on its own cord; each one leads to its window.
 const HANG = [
@@ -318,8 +370,8 @@ const HANG = [
   { id: 'trade', icon: 'tradeup-icon', x: 13, c: 0.8, s: 0.4, t: 6.4, d: -3.0 },
   { id: 'son', icon: 'son-ocak-icon', x: 21, c: 0.18, s: 0.38, t: 4.6, d: -2.2 },
   { id: 'cat', icon: 'cat-harbor-icon', x: 29, c: 0.62, s: 0.4, t: 5.4, d: -4.1 },
-  { id: 'ebru', icon: 'ebru-atelier-icon', x: 37, c: 0.3, s: 0.36, t: 5.7, d: -0.9 },
-  { id: 'beat', icon: 'randombeat-icon', x: 63, c: 0.5, s: 0.38, t: 5.1, d: -2.4 },
+  { id: 'mendwick', icon: 'mendwick-icon', x: 37, c: 0.3, s: 0.36, t: 5.7, d: -0.9 },
+  { id: 'letrova', icon: 'letrova-icon', x: 63, c: 0.5, s: 0.38, t: 5.1, d: -2.4 },
   { id: 'stove', icon: 'little-stove-icon', x: 73, c: 0.16, s: 0.4, t: 5.8, d: -0.4 },
   { id: 'lamp', icon: 'lamplighter-icon', x: 83, c: 0.7, s: 0.38, t: 6.1, d: -2.7 },
   { id: 'sparkle', icon: 'sparkle-fleet-icon', x: 95, c: 0.84, s: 0.38, t: 6.9, d: -1.8, keep: true }
@@ -450,7 +502,7 @@ ${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');i
         <div class="fx fx-stove fx-hero" aria-hidden="true">${FX.hero}</div>
         ${hangers(t)}
         <div class="hero-stage" role="img" aria-label="${esc(t.heroStage)}">
-          <div class="badge"><span class="cord"></span><span class="clip"></span><span class="card"><span class="card-slot"></span><svg class="card-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="256" height="256" rx="115" fill="#B87076"/><path d="M170 116 V334 Q170 374 210 374 H356" fill="none" stroke="#f4ece0" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><path class="card-spark" d="M330 136 C335 200 346 211 410 216 C346 221 335 232 330 296 C325 232 314 221 250 216 C314 211 325 200 330 136 Z" fill="#70B8A9"/></svg><span class="card-name">Lumoza</span><span class="card-line">Ankara · 2026</span><span class="card-games">${['randombeat-icon', 'little-stove-icon', 'lamplighter-icon', 'sparkle-fleet-icon', 'ebru-atelier-icon'].map(i => `<img src="/assets/games/${i}.webp" alt="" width="256" height="256" decoding="async">`).join('')}</span></span></div>
+          <div class="badge"><span class="cord"></span><span class="clip"></span><span class="card"><span class="card-slot"></span><svg class="card-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="256" height="256" rx="115" fill="#B87076"/><path d="M170 116 V334 Q170 374 210 374 H356" fill="none" stroke="#f4ece0" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><path class="card-spark" d="M330 136 C335 200 346 211 410 216 C346 221 335 232 330 296 C325 232 314 221 250 216 C314 211 325 200 330 136 Z" fill="#70B8A9"/></svg><span class="card-name">Lumoza</span><span class="card-line">Ankara · 2026</span><span class="card-games">${['letrova-icon', 'mendwick-icon', 'cat-harbor-icon', 'blokzen-icon', 'randombeat-icon'].map(i => `<img src="/assets/games/${i}.webp" alt="" width="256" height="256" decoding="async">`).join('')}</span></span></div>
         </div>
         <div class="rail">
           <h1 id="hero-title">${esc(t.h1)}</h1>
@@ -464,15 +516,11 @@ ${t.lang === 'en' ? `    <script>try{var l=localStorage.getItem('lumoza-lang');i
       <section class="room" id="games" aria-labelledby="out-title">
         <h2 class="room-title" id="out-title">${esc(t.outTitle)}</h2>
         <div class="exhibit-grid">
-${['beat', 'stove', 'lamp', 'sparkle', 'ebru', 'son', 'trade', 'mihenk'].map((k, i) => exhibit(t, k, i < 2)).join('\n')}
+${['letrova', 'mendwick', 'cat', 'blokzen', 'beat', 'stove', 'lamp', 'sparkle', 'ebru', 'son', 'trade', 'mihenk'].map((k, i) => exhibit(t, k, i < 2)).join('\n')}
         </div>
       </section>
 
       <div class="pair">
-        <section class="room" aria-labelledby="soon-title">
-          <h2 class="room-title" id="soon-title">${esc(t.soonTitle)}</h2>
-${exhibit(t, 'cat')}
-        </section>
         <section class="room" aria-labelledby="web-title">
           <h2 class="room-title" id="web-title">${esc(t.webTitle)}</h2>
 ${exhibit(t, 'alvera')}
@@ -489,8 +537,8 @@ ${exhibit(t, 'alvera')}
           <p class="founder"><strong>${esc(t.founder)}</strong><span>${esc(t.founderRole)}</span></p>
         </div>
         <ul class="studio-wall" aria-label="${esc(t.wallLabel)}">
-          ${[['mihenkaynak-icon', 'Mihenk'], ['tradeup-icon', 'TradeUp'], ['son-ocak-icon', 'Hearthwalker'], ['ebru-atelier-icon', 'Ebru Atelier'], ['little-stove-icon', 'Little Stove'], ['sparkle-fleet-icon', 'Sparkle Fleet'], 'logo', 'count', ['lamplighter-icon', 'Lamplighter'], ['randombeat-icon', 'Randombeat']].map(w => w === 'count'
-            ? `<li class="wall-count"><strong>8</strong><span>${esc(t.wallOut)}</span></li>`
+          ${[['mihenkaynak-icon', 'Mihenk'], ['tradeup-icon', 'TradeUp'], ['son-ocak-icon', 'Hearthwalker'], ['ebru-atelier-icon', 'Ebru Atelier'], ['little-stove-icon', 'Little Stove'], ['sparkle-fleet-icon', 'Sparkle Fleet'], 'logo', 'count', ['lamplighter-icon', 'Lamplighter'], ['randombeat-icon', 'Randombeat'], ['blokzen-icon', 'Blokzen'], ['cat-harbor-icon', t.games.cat.name], ['mendwick-icon', 'Mendwick'], ['letrova-icon', 'Letrova']].map(w => w === 'count'
+            ? `<li class="wall-count"><strong>${Object.values(t.games).filter(g => g.href).length}</strong><span>${esc(t.wallOut)}</span></li>`
             : w === 'logo' ? `<li class="wall-logo"><img src="/assets/brand/lumoza-app-icon-720.webp" alt="Lumoza" width="720" height="720" loading="lazy" decoding="async"></li>`
             : `<li><img src="/assets/games/${w[0]}.webp" alt="${esc(w[1])}" width="256" height="256" loading="lazy" decoding="async"></li>`).join('\n          ')}
         </ul>
@@ -529,14 +577,14 @@ ${exhibit(t, 'alvera')}
 
 // The newest game: iPhone Safari shows Apple's own App Store banner for it, and the hero carries a small "New" link.
 // When the next game ships, change NEWEST_APP, the news copy and the link above.
-const ICON = { mihenk: 'mihenkaynak-icon', trade: 'tradeup-icon', son: 'son-ocak-icon', stove: 'little-stove-icon', sparkle: 'sparkle-fleet-icon', ebru: 'ebru-atelier-icon', lamp: 'lamplighter-icon', beat: 'randombeat-icon' };
-const NEWEST_APP = '6838036705';
+const ICON = { mihenk: 'mihenkaynak-icon', trade: 'tradeup-icon', son: 'son-ocak-icon', stove: 'little-stove-icon', sparkle: 'sparkle-fleet-icon', ebru: 'ebru-atelier-icon', lamp: 'lamplighter-icon', beat: 'randombeat-icon', cat: 'cat-harbor-icon', blokzen: 'blokzen-icon', mendwick: 'mendwick-icon', letrova: 'letrova-icon' };
+const NEWEST_APP = '6850558799';
 
 // Umami (cookie-free visitor statistics). Only counts on the live domain, so local previews stay out of the numbers.
 const UMAMI_ID = '3e47b2d9-33f6-4f79-bcc1-4573aa4d9d38';
 
 // Name the clicks worth counting: which game's store page, project sites, launch news, email, language.
-const GAME_OF = { id6808742428: 'mihenk', id6811362281: 'tradeup', id6818167497: 'hearthwalker', id6831248272: 'little-stove', id6831298282: 'sparkle-fleet', id6832235956: 'ebru-atelier', id6834639531: 'lamplighter', id6835577811: 'cat-harbor', id6838036705: 'randombeat' };
+const GAME_OF = { id6808742428: 'mihenk', id6811362281: 'tradeup', id6818167497: 'hearthwalker', id6831248272: 'little-stove', id6831298282: 'sparkle-fleet', id6832235956: 'ebru-atelier', id6834639531: 'lamplighter', id6835577811: 'cat-harbor', id6838036705: 'randombeat', id6840602193: 'blokzen', id6843476298: 'mendwick', id6850558799: 'letrova' };
 function track(html, lang) {
   return html.replace(/<(a|button)\b([^>]*)>/g, (tag, name, attrs) => {
     if (attrs.includes('data-umami-event')) return tag;

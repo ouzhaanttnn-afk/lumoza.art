@@ -124,6 +124,9 @@ button{font:inherit;color:inherit}
 .world-lamp{--pl:#26324d;--tone:#ffcf70}
 .world-cat{--pl:#2f5d8c;--tone:#ffc98a}
 .world-beat{--pl:#7d1f58;--tone:#6ff0c8}
+.world-letrova{--pl:#1d3a96;--tone:#ffd36e}
+.world-mendwick{--pl:#6e4a24;--tone:#ffe2a6}
+.world-blokzen{--pl:#1f5e4f;--tone:#a8f0d4}
 .world-alvera{--pl:#6b4a35;--tone:#f1d9a8}
 .tear{position:relative;z-index:3;height:calc(var(--display)*.8);margin:0 0 calc(var(--display)*-.3);font-family:var(--display-face);font-size:var(--display);font-weight:600;letter-spacing:-.035em;line-height:.8;color:var(--tone);pointer-events:none}
 .tear span{position:absolute;top:0;white-space:nowrap}
@@ -138,6 +141,7 @@ button{font:inherit;color:inherit}
 .pair>.room{padding:0;display:flex;flex-direction:column}
 .exhibit-grid>.exhibit,.pair .exhibit{--display:clamp(2rem,4.3vw,4.5rem);display:flex;flex-direction:column;margin-top:0}
 .pair .exhibit{flex:1}
+.pair>.room:only-child{grid-column:1/-1;width:min(100%,calc((100% - var(--m))/2));justify-self:center}
 .exhibit-grid .window,.pair .window{flex:1;grid-template-columns:1fr;align-content:start;gap:clamp(24px,2.6vw,40px);padding:clamp(48px,4.6vw,72px) clamp(20px,2.6vw,40px) clamp(24px,2.6vw,40px)}
 .exhibit-grid .is-flip .media,.pair .is-flip .media{order:0}
 .exhibit-grid .info,.pair .info{max-width:none}
@@ -207,6 +211,17 @@ button{font:inherit;color:inherit}
 .fx-beat span:nth-child(3n+1){--key:#ff5fc8}
 .fx-beat span:nth-child(3n+2){--key:#ffd24d}
 @keyframes key{0%,60%{opacity:0}61%,100%{opacity:.55}}
+/* Letrova: letter tiles drift up like the wheel's plates. */
+.fx-letrova span{bottom:-24px;width:calc(var(--s)*1.5);height:calc(var(--s)*1.5);border-radius:22%;background:var(--tile,#ffd36e);opacity:0;animation:tick calc(var(--t)*1.6) linear var(--d) infinite}
+.fx-letrova span:nth-child(3n+1){--tile:#f6efe0}
+.fx-letrova span:nth-child(3n+2){--tile:#7fa6ff}
+/* Mendwick: steam from the passing trains rises and fades. */
+.fx-mendwick span{bottom:-30px;width:calc(var(--s)*3.2);height:calc(var(--s)*3.2);border-radius:50%;background:#fff4e2;opacity:0;animation:steam calc(var(--t)*1.4) ease-out var(--d) infinite}
+@keyframes steam{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.16}100%{transform:translate(var(--dx),-60svh) scale(2.2);opacity:0}}
+/* Blokzen: blocks light up on the board, one theme colour at a time. */
+.fx-blokzen span{top:var(--y);width:calc(var(--s)*1.7);height:calc(var(--s)*1.7);border-radius:24%;background:var(--block,#a8f0d4);animation:twinkle calc(var(--t)*.6) ease-in-out var(--d) infinite alternate}
+.fx-blokzen span:nth-child(3n+1){--block:#ffb4cf}
+.fx-blokzen span:nth-child(3n+2){--block:#ffd98a}
 @keyframes glint{0%,55%,100%{transform:scale(.3) rotate(0);opacity:0}70%{transform:scale(1.2) rotate(45deg);opacity:1}85%{transform:scale(.5) rotate(90deg);opacity:.7}}
 
 
@@ -225,7 +240,7 @@ button{font:inherit;color:inherit}
 .studio-wall img{width:100%;height:100%;object-fit:cover;border-radius:22.5%;transition:transform .3s}
 .studio-wall li:hover img{transform:rotate(-4deg) scale(1.05)}
 .wall-logo img{transform:scale(1.08)}
-.wall-count{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;border-radius:22.5%;background:#f4ece014;text-align:center}
+.wall-count{grid-column:span 2;aspect-ratio:auto!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;border-radius:22.5%;background:#f4ece014;text-align:center}
 .wall-count strong{font-family:var(--display-face);font-size:var(--title);font-weight:600;letter-spacing:-.04em;line-height:.9;color:var(--tone,var(--terra-t))}
 .wall-count span{font-size:var(--small);padding-inline:.5rem;overflow-wrap:anywhere}
 
@@ -290,6 +305,7 @@ button{font:inherit;color:inherit}
   .exhibit-grid,.pair{grid-template-columns:1fr}
   .exhibit-grid>.exhibit,.pair .exhibit{--display:clamp(2rem,8.6vw,8.5rem)}
   .pair{row-gap:var(--gap)}
+  .pair>.room:only-child{width:100%}
 }
 @media(max-width:640px){
   .hero{--card-w:min(44vw,190px);min-height:0}
